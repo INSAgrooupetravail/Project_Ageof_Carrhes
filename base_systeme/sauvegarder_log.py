@@ -11,7 +11,7 @@ def sauvegarderl(log:list,sauvegarde,en_tete):
             colonne=colonne+''.join(str(sous_element))
            ligne=colonne
            fichier.write(ligne +'\n')
-        print('fichier crée')
+        print('fichier crée',sauvegarde)
     except Exception as e:
        print(e,": erreur création")
        try:
