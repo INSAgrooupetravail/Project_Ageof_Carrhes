@@ -1,0 +1,955 @@
+---------------decisions de l'ia du 21/11 termine a 13:44 de la simulation numero 21---------------
+ 160ms crassus rom 01 test pour_test
+ 160ms crassus rom 01 test pour_test
+ 330ms crassus rom 01 test pour_test
+ 330ms crassus rom 01 test pour_test
+ 490ms crassus rom 01 test pour_test
+ 490ms crassus rom 01 test pour_test
+ 660ms crassus rom 01 test pour_test
+ 660ms crassus rom 01 test pour_test
+ 820ms crassus rom 01 test pour_test
+ 820ms crassus rom 01 test pour_test
+ 990ms crassus rom 01 test pour_test
+ 990ms crassus rom 01 test pour_test
+ 1s 160ms crassus rom 01 test pour_test
+ 1s 160ms crassus rom 01 test pour_test
+ 1s 320ms crassus rom 01 test pour_test
+ 1s 320ms crassus rom 01 test pour_test
+ 1s 490ms crassus rom 01 test pour_test
+ 1s 490ms crassus rom 01 test pour_test
+ 1s 660ms crassus rom 01 test pour_test
+ 1s 660ms crassus rom 01 test pour_test
+ 1s 820ms crassus rom 01 test pour_test
+ 1s 820ms crassus rom 01 test pour_test
+ 1s 990ms crassus rom 01 test pour_test
+ 1s 990ms crassus rom 01 test pour_test
+ 2s 150ms crassus rom 01 test pour_test
+ 2s 150ms crassus rom 01 test pour_test
+ 2s 320ms crassus rom 01 test pour_test
+ 2s 320ms crassus rom 01 test pour_test
+ 2s 480ms crassus rom 01 test pour_test
+ 2s 480ms crassus rom 01 test pour_test
+ 2s 650ms crassus rom 01 test pour_test
+ 2s 650ms crassus rom 01 test pour_test
+ 2s 810ms crassus rom 01 test pour_test
+ 2s 810ms crassus rom 01 test pour_test
+ 2s 980ms crassus rom 01 test pour_test
+ 2s 980ms crassus rom 01 test pour_test
+ 3s 140ms crassus rom 01 test pour_test
+ 3s 140ms crassus rom 01 test pour_test
+ 3s 300ms crassus rom 01 test pour_test
+ 3s 300ms crassus rom 01 test pour_test
+ 3s 470ms crassus rom 01 test pour_test
+ 3s 470ms crassus rom 01 test pour_test
+ 3s 640ms crassus rom 01 test pour_test
+ 3s 640ms crassus rom 01 test pour_test
+ 3s 800ms crassus rom 01 test pour_test
+ 3s 800ms crassus rom 01 test pour_test
+ 3s 970ms crassus rom 01 test pour_test
+ 3s 970ms crassus rom 01 test pour_test
+ 4s 130ms crassus rom 01 test pour_test
+ 4s 130ms crassus rom 01 test pour_test
+ 4s 300ms crassus rom 01 test pour_test
+ 4s 300ms crassus rom 01 test pour_test
+ 4s 460ms crassus rom 01 test pour_test
+ 4s 460ms crassus rom 01 test pour_test
+ 4s 630ms crassus rom 01 test pour_test
+ 4s 630ms crassus rom 01 test pour_test
+ 4s 800ms crassus rom 01 test pour_test
+ 4s 800ms crassus rom 01 test pour_test
+ 4s 970ms crassus rom 01 test pour_test
+ 4s 970ms crassus rom 01 test pour_test
+ 5s 140ms crassus rom 01 test pour_test
+ 5s 140ms crassus rom 01 test pour_test
+ 5s 320ms crassus rom 01 test pour_test
+ 5s 320ms crassus rom 01 test pour_test
+ 5s 490ms crassus rom 01 test pour_test
+ 5s 490ms crassus rom 01 test pour_test
+ 5s 670ms crassus rom 01 test pour_test
+ 5s 670ms crassus rom 01 test pour_test
+ 5s 840ms crassus rom 01 test pour_test
+ 5s 840ms crassus rom 01 test pour_test
+ 6s 10ms crassus rom 01 test pour_test
+ 6s 10ms crassus rom 01 test pour_test
+ 6s 170ms crassus rom 01 test pour_test
+ 6s 170ms crassus rom 01 test pour_test
+ 6s 330ms crassus rom 01 test pour_test
+ 6s 330ms crassus rom 01 test pour_test
+ 6s 500ms crassus rom 01 test pour_test
+ 6s 500ms crassus rom 01 test pour_test
+ 6s 660ms crassus rom 01 test pour_test
+ 6s 660ms crassus rom 01 test pour_test
+ 6s 820ms crassus rom 01 test pour_test
+ 6s 820ms crassus rom 01 test pour_test
+ 6s 980ms crassus rom 01 test pour_test
+ 6s 980ms crassus rom 01 test pour_test
+ 7s 140ms crassus rom 01 test pour_test
+ 7s 140ms crassus rom 01 test pour_test
+ 7s 300ms crassus rom 01 test pour_test
+ 7s 300ms crassus rom 01 test pour_test
+ 7s 470ms crassus rom 01 test pour_test
+ 7s 470ms crassus rom 01 test pour_test
+ 7s 630ms crassus rom 01 test pour_test
+ 7s 630ms crassus rom 01 test pour_test
+ 7s 800ms crassus rom 01 test pour_test
+ 7s 800ms crassus rom 01 test pour_test
+ 8s 10ms crassus rom 01 test pour_test
+ 8s 10ms crassus rom 01 test pour_test
+ 8s 170ms crassus rom 01 test pour_test
+ 8s 170ms crassus rom 01 test pour_test
+ 8s 340ms crassus rom 01 test pour_test
+ 8s 340ms crassus rom 01 test pour_test
+ 8s 510ms crassus rom 01 test pour_test
+ 8s 510ms crassus rom 01 test pour_test
+ 8s 680ms crassus rom 01 test pour_test
+ 8s 680ms crassus rom 01 test pour_test
+ 8s 860ms crassus rom 01 test pour_test
+ 8s 860ms crassus rom 01 test pour_test
+ 9s 20ms crassus rom 01 test pour_test
+ 9s 20ms crassus rom 01 test pour_test
+ 9s 190ms crassus rom 01 test pour_test
+ 9s 190ms crassus rom 01 test pour_test
+ 9s 360ms crassus rom 01 test pour_test
+ 9s 360ms crassus rom 01 test pour_test
+ 9s 540ms crassus rom 01 test pour_test
+ 9s 540ms crassus rom 01 test pour_test
+ 9s 700ms crassus rom 01 test pour_test
+ 9s 700ms crassus rom 01 test pour_test
+ 9s 860ms crassus rom 01 test pour_test
+ 9s 860ms crassus rom 01 test pour_test
+ 10s 40ms crassus rom 01 test pour_test
+ 10s 40ms crassus rom 01 test pour_test
+ 10s 210ms crassus rom 01 test pour_test
+ 10s 210ms crassus rom 01 test pour_test
+ 10s 380ms crassus rom 01 test pour_test
+ 10s 380ms crassus rom 01 test pour_test
+ 10s 570ms crassus rom 01 test pour_test
+ 10s 570ms crassus rom 01 test pour_test
+ 10s 760ms crassus rom 01 test pour_test
+ 10s 760ms crassus rom 01 test pour_test
+ 10s 920ms crassus rom 01 test pour_test
+ 10s 920ms crassus rom 01 test pour_test
+ 11s 200ms crassus rom 01 test pour_test
+ 11s 200ms crassus rom 01 test pour_test
+ 11s 430ms crassus rom 01 test pour_test
+ 11s 430ms crassus rom 01 test pour_test
+ 11s 630ms crassus rom 01 test pour_test
+ 11s 630ms crassus rom 01 test pour_test
+ 11s 800ms crassus rom 01 test pour_test
+ 11s 800ms crassus rom 01 test pour_test
+ 11s 970ms crassus rom 01 test pour_test
+ 11s 970ms crassus rom 01 test pour_test
+ 12s 150ms crassus rom 01 test pour_test
+ 12s 150ms crassus rom 01 test pour_test
+ 12s 340ms crassus rom 01 test pour_test
+ 12s 340ms crassus rom 01 test pour_test
+ 12s 510ms crassus rom 01 test pour_test
+ 12s 510ms crassus rom 01 test pour_test
+ 12s 690ms crassus rom 01 test pour_test
+ 12s 690ms crassus rom 01 test pour_test
+ 12s 850ms crassus rom 01 test pour_test
+ 12s 850ms crassus rom 01 test pour_test
+ 13s 30ms crassus rom 01 test pour_test
+ 13s 30ms crassus rom 01 test pour_test
+ 13s 200ms crassus rom 01 test pour_test
+ 13s 200ms crassus rom 01 test pour_test
+ 13s 360ms crassus rom 01 test pour_test
+ 13s 360ms crassus rom 01 test pour_test
+ 13s 540ms crassus rom 01 test pour_test
+ 13s 540ms crassus rom 01 test pour_test
+ 13s 770ms crassus rom 01 test pour_test
+ 13s 770ms crassus rom 01 test pour_test
+ 13s 940ms crassus rom 01 test pour_test
+ 13s 940ms crassus rom 01 test pour_test
+ 14s 120ms crassus rom 01 test pour_test
+ 14s 120ms crassus rom 01 test pour_test
+ 14s 280ms crassus rom 01 test pour_test
+ 14s 280ms crassus rom 01 test pour_test
+ 14s 440ms crassus rom 01 test pour_test
+ 14s 440ms crassus rom 01 test pour_test
+ 14s 610ms crassus rom 01 test pour_test
+ 14s 610ms crassus rom 01 test pour_test
+ 14s 770ms crassus rom 01 test pour_test
+ 14s 770ms crassus rom 01 test pour_test
+ 14s 940ms crassus rom 01 test pour_test
+ 14s 940ms crassus rom 01 test pour_test
+ 15s 110ms crassus rom 01 test pour_test
+ 15s 110ms crassus rom 01 test pour_test
+ 15s 270ms crassus rom 01 test pour_test
+ 15s 270ms crassus rom 01 test pour_test
+ 15s 430ms crassus rom 01 test pour_test
+ 15s 430ms crassus rom 01 test pour_test
+ 15s 600ms crassus rom 01 test pour_test
+ 15s 600ms crassus rom 01 test pour_test
+ 15s 770ms crassus rom 01 test pour_test
+ 15s 770ms crassus rom 01 test pour_test
+ 15s 940ms crassus rom 01 test pour_test
+ 15s 940ms crassus rom 01 test pour_test
+ 16s 110ms crassus rom 01 test pour_test
+ 16s 110ms crassus rom 01 test pour_test
+ 16s 270ms crassus rom 01 test pour_test
+ 16s 270ms crassus rom 01 test pour_test
+ 16s 450ms crassus rom 01 test pour_test
+ 16s 450ms crassus rom 01 test pour_test
+ 16s 610ms crassus rom 01 test pour_test
+ 16s 610ms crassus rom 01 test pour_test
+ 16s 770ms crassus rom 01 test pour_test
+ 16s 770ms crassus rom 01 test pour_test
+ 16s 940ms crassus rom 01 test pour_test
+ 16s 940ms crassus rom 01 test pour_test
+ 17s 100ms crassus rom 01 test pour_test
+ 17s 100ms crassus rom 01 test pour_test
+ 17s 270ms crassus rom 01 test pour_test
+ 17s 270ms crassus rom 01 test pour_test
+ 17s 430ms crassus rom 01 test pour_test
+ 17s 430ms crassus rom 01 test pour_test
+ 17s 600ms crassus rom 01 test pour_test
+ 17s 600ms crassus rom 01 test pour_test
+ 17s 770ms crassus rom 01 test pour_test
+ 17s 770ms crassus rom 01 test pour_test
+ 17s 930ms crassus rom 01 test pour_test
+ 17s 930ms crassus rom 01 test pour_test
+ 18s 100ms crassus rom 01 test pour_test
+ 18s 100ms crassus rom 01 test pour_test
+ 18s 270ms crassus rom 01 test pour_test
+ 18s 270ms crassus rom 01 test pour_test
+ 18s 440ms crassus rom 01 test pour_test
+ 18s 440ms crassus rom 01 test pour_test
+ 18s 600ms crassus rom 01 test pour_test
+ 18s 600ms crassus rom 01 test pour_test
+ 18s 770ms crassus rom 01 test pour_test
+ 18s 770ms crassus rom 01 test pour_test
+ 18s 940ms crassus rom 01 test pour_test
+ 18s 940ms crassus rom 01 test pour_test
+ 19s 110ms crassus rom 01 test pour_test
+ 19s 110ms crassus rom 01 test pour_test
+ 19s 280ms crassus rom 01 test pour_test
+ 19s 280ms crassus rom 01 test pour_test
+ 19s 440ms crassus rom 01 test pour_test
+ 19s 440ms crassus rom 01 test pour_test
+ 19s 620ms crassus rom 01 test pour_test
+ 19s 620ms crassus rom 01 test pour_test
+ 19s 780ms crassus rom 01 test pour_test
+ 19s 780ms crassus rom 01 test pour_test
+ 19s 950ms crassus rom 01 test pour_test
+ 19s 950ms crassus rom 01 test pour_test
+ 20s 120ms crassus rom 01 test pour_test
+ 20s 120ms crassus rom 01 test pour_test
+ 20s 290ms crassus rom 01 test pour_test
+ 20s 290ms crassus rom 01 test pour_test
+ 20s 450ms crassus rom 01 test pour_test
+ 20s 450ms crassus rom 01 test pour_test
+ 20s 620ms crassus rom 01 test pour_test
+ 20s 620ms crassus rom 01 test pour_test
+ 20s 790ms crassus rom 01 test pour_test
+ 20s 790ms crassus rom 01 test pour_test
+ 20s 950ms crassus rom 01 test pour_test
+ 20s 950ms crassus rom 01 test pour_test
+ 21s 120ms crassus rom 01 test pour_test
+ 21s 120ms crassus rom 01 test pour_test
+ 21s 280ms crassus rom 01 test pour_test
+ 21s 280ms crassus rom 01 test pour_test
+ 21s 450ms crassus rom 01 test pour_test
+ 21s 450ms crassus rom 01 test pour_test
+ 21s 610ms crassus rom 01 test pour_test
+ 21s 610ms crassus rom 01 test pour_test
+ 21s 770ms crassus rom 01 test pour_test
+ 21s 770ms crassus rom 01 test pour_test
+ 21s 930ms crassus rom 01 test pour_test
+ 21s 930ms crassus rom 01 test pour_test
+ 22s 100ms crassus rom 01 test pour_test
+ 22s 100ms crassus rom 01 test pour_test
+ 22s 260ms crassus rom 01 test pour_test
+ 22s 260ms crassus rom 01 test pour_test
+ 22s 430ms crassus rom 01 test pour_test
+ 22s 430ms crassus rom 01 test pour_test
+ 22s 590ms crassus rom 01 test pour_test
+ 22s 590ms crassus rom 01 test pour_test
+ 22s 760ms crassus rom 01 test pour_test
+ 22s 760ms crassus rom 01 test pour_test
+ 22s 920ms crassus rom 01 test pour_test
+ 22s 920ms crassus rom 01 test pour_test
+ 23s 90ms crassus rom 01 test pour_test
+ 23s 90ms crassus rom 01 test pour_test
+ 23s 250ms crassus rom 01 test pour_test
+ 23s 250ms crassus rom 01 test pour_test
+ 23s 420ms crassus rom 01 test pour_test
+ 23s 420ms crassus rom 01 test pour_test
+ 23s 590ms crassus rom 01 test pour_test
+ 23s 590ms crassus rom 01 test pour_test
+ 23s 760ms crassus rom 01 test pour_test
+ 23s 760ms crassus rom 01 test pour_test
+ 23s 920ms crassus rom 01 test pour_test
+ 23s 920ms crassus rom 01 test pour_test
+ 24s 90ms crassus rom 01 test pour_test
+ 24s 90ms crassus rom 01 test pour_test
+ 24s 250ms crassus rom 01 test pour_test
+ 24s 250ms crassus rom 01 test pour_test
+ 24s 420ms crassus rom 01 test pour_test
+ 24s 420ms crassus rom 01 test pour_test
+ 24s 590ms crassus rom 01 test pour_test
+ 24s 590ms crassus rom 01 test pour_test
+ 24s 760ms crassus rom 01 test pour_test
+ 24s 760ms crassus rom 01 test pour_test
+ 24s 930ms crassus rom 01 test pour_test
+ 24s 930ms crassus rom 01 test pour_test
+ 25s 90ms crassus rom 01 test pour_test
+ 25s 90ms crassus rom 01 test pour_test
+ 25s 260ms crassus rom 01 test pour_test
+ 25s 260ms crassus rom 01 test pour_test
+ 25s 420ms crassus rom 01 test pour_test
+ 25s 420ms crassus rom 01 test pour_test
+ 25s 590ms crassus rom 01 test pour_test
+ 25s 590ms crassus rom 01 test pour_test
+ 25s 760ms crassus rom 01 test pour_test
+ 25s 760ms crassus rom 01 test pour_test
+ 25s 920ms crassus rom 01 test pour_test
+ 25s 920ms crassus rom 01 test pour_test
+ 26s 90ms crassus rom 01 test pour_test
+ 26s 90ms crassus rom 01 test pour_test
+ 26s 250ms crassus rom 01 test pour_test
+ 26s 250ms crassus rom 01 test pour_test
+ 26s 420ms crassus rom 01 test pour_test
+ 26s 420ms crassus rom 01 test pour_test
+ 26s 600ms crassus rom 01 test pour_test
+ 26s 600ms crassus rom 01 test pour_test
+ 26s 760ms crassus rom 01 test pour_test
+ 26s 760ms crassus rom 01 test pour_test
+ 26s 940ms crassus rom 01 test pour_test
+ 26s 940ms crassus rom 01 test pour_test
+ 27s 100ms crassus rom 01 test pour_test
+ 27s 100ms crassus rom 01 test pour_test
+ 27s 280ms crassus rom 01 test pour_test
+ 27s 280ms crassus rom 01 test pour_test
+ 27s 440ms crassus rom 01 test pour_test
+ 27s 440ms crassus rom 01 test pour_test
+ 27s 610ms crassus rom 01 test pour_test
+ 27s 610ms crassus rom 01 test pour_test
+ 27s 770ms crassus rom 01 test pour_test
+ 27s 770ms crassus rom 01 test pour_test
+ 27s 940ms crassus rom 01 test pour_test
+ 27s 940ms crassus rom 01 test pour_test
+ 28s 110ms crassus rom 01 test pour_test
+ 28s 110ms crassus rom 01 test pour_test
+ 28s 280ms crassus rom 01 test pour_test
+ 28s 280ms crassus rom 01 test pour_test
+ 28s 440ms crassus rom 01 test pour_test
+ 28s 440ms crassus rom 01 test pour_test
+ 28s 600ms crassus rom 01 test pour_test
+ 28s 600ms crassus rom 01 test pour_test
+ 28s 760ms crassus rom 01 test pour_test
+ 28s 760ms crassus rom 01 test pour_test
+ 28s 930ms crassus rom 01 test pour_test
+ 28s 930ms crassus rom 01 test pour_test
+ 29s 100ms crassus rom 01 test pour_test
+ 29s 100ms crassus rom 01 test pour_test
+ 29s 260ms crassus rom 01 test pour_test
+ 29s 260ms crassus rom 01 test pour_test
+ 29s 420ms crassus rom 01 test pour_test
+ 29s 420ms crassus rom 01 test pour_test
+ 29s 590ms crassus rom 01 test pour_test
+ 29s 590ms crassus rom 01 test pour_test
+ 29s 760ms crassus rom 01 test pour_test
+ 29s 760ms crassus rom 01 test pour_test
+ 29s 930ms crassus rom 01 test pour_test
+ 29s 930ms crassus rom 01 test pour_test
+ 30s 100ms crassus rom 01 test pour_test
+ 30s 100ms crassus rom 01 test pour_test
+ 30s 270ms crassus rom 01 test pour_test
+ 30s 270ms crassus rom 01 test pour_test
+ 30s 440ms crassus rom 01 test pour_test
+ 30s 440ms crassus rom 01 test pour_test
+ 30s 610ms crassus rom 01 test pour_test
+ 30s 610ms crassus rom 01 test pour_test
+ 30s 780ms crassus rom 01 test pour_test
+ 30s 780ms crassus rom 01 test pour_test
+ 30s 950ms crassus rom 01 test pour_test
+ 30s 950ms crassus rom 01 test pour_test
+ 31s 120ms crassus rom 01 test pour_test
+ 31s 120ms crassus rom 01 test pour_test
+ 31s 300ms crassus rom 01 test pour_test
+ 31s 300ms crassus rom 01 test pour_test
+ 31s 470ms crassus rom 01 test pour_test
+ 31s 470ms crassus rom 01 test pour_test
+ 31s 630ms crassus rom 01 test pour_test
+ 31s 630ms crassus rom 01 test pour_test
+ 31s 790ms crassus rom 01 test pour_test
+ 31s 790ms crassus rom 01 test pour_test
+ 31s 960ms crassus rom 01 test pour_test
+ 31s 960ms crassus rom 01 test pour_test
+ 32s 120ms crassus rom 01 test pour_test
+ 32s 120ms crassus rom 01 test pour_test
+ 32s 280ms crassus rom 01 test pour_test
+ 32s 280ms crassus rom 01 test pour_test
+ 32s 450ms crassus rom 01 test pour_test
+ 32s 450ms crassus rom 01 test pour_test
+ 32s 610ms crassus rom 01 test pour_test
+ 32s 610ms crassus rom 01 test pour_test
+ 32s 780ms crassus rom 01 test pour_test
+ 32s 780ms crassus rom 01 test pour_test
+ 32s 950ms crassus rom 01 test pour_test
+ 32s 950ms crassus rom 01 test pour_test
+ 33s 120ms crassus rom 01 test pour_test
+ 33s 120ms crassus rom 01 test pour_test
+ 33s 280ms crassus rom 01 test pour_test
+ 33s 280ms crassus rom 01 test pour_test
+ 33s 440ms crassus rom 01 test pour_test
+ 33s 440ms crassus rom 01 test pour_test
+ 33s 600ms crassus rom 01 test pour_test
+ 33s 600ms crassus rom 01 test pour_test
+ 33s 770ms crassus rom 01 test pour_test
+ 33s 770ms crassus rom 01 test pour_test
+ 33s 930ms crassus rom 01 test pour_test
+ 33s 930ms crassus rom 01 test pour_test
+ 34s 100ms crassus rom 01 test pour_test
+ 34s 100ms crassus rom 01 test pour_test
+ 34s 260ms crassus rom 01 test pour_test
+ 34s 260ms crassus rom 01 test pour_test
+ 34s 430ms crassus rom 01 test pour_test
+ 34s 430ms crassus rom 01 test pour_test
+ 34s 600ms crassus rom 01 test pour_test
+ 34s 600ms crassus rom 01 test pour_test
+ 34s 760ms crassus rom 01 test pour_test
+ 34s 760ms crassus rom 01 test pour_test
+ 34s 930ms crassus rom 01 test pour_test
+ 34s 930ms crassus rom 01 test pour_test
+ 35s 100ms crassus rom 01 test pour_test
+ 35s 100ms crassus rom 01 test pour_test
+ 35s 260ms crassus rom 01 test pour_test
+ 35s 260ms crassus rom 01 test pour_test
+ 35s 430ms crassus rom 01 test pour_test
+ 35s 430ms crassus rom 01 test pour_test
+ 35s 590ms crassus rom 01 test pour_test
+ 35s 590ms crassus rom 01 test pour_test
+ 35s 760ms crassus rom 01 test pour_test
+ 35s 760ms crassus rom 01 test pour_test
+ 35s 930ms crassus rom 01 test pour_test
+ 35s 930ms crassus rom 01 test pour_test
+ 36s 90ms crassus rom 01 test pour_test
+ 36s 90ms crassus rom 01 test pour_test
+ 36s 250ms crassus rom 01 test pour_test
+ 36s 250ms crassus rom 01 test pour_test
+ 36s 420ms crassus rom 01 test pour_test
+ 36s 420ms crassus rom 01 test pour_test
+ 36s 590ms crassus rom 01 test pour_test
+ 36s 590ms crassus rom 01 test pour_test
+ 36s 760ms crassus rom 01 test pour_test
+ 36s 760ms crassus rom 01 test pour_test
+ 36s 930ms crassus rom 01 test pour_test
+ 36s 930ms crassus rom 01 test pour_test
+ 37s 90ms crassus rom 01 test pour_test
+ 37s 90ms crassus rom 01 test pour_test
+ 37s 250ms crassus rom 01 test pour_test
+ 37s 250ms crassus rom 01 test pour_test
+ 37s 420ms crassus rom 01 test pour_test
+ 37s 420ms crassus rom 01 test pour_test
+ 37s 580ms crassus rom 01 test pour_test
+ 37s 580ms crassus rom 01 test pour_test
+ 37s 740ms crassus rom 01 test pour_test
+ 37s 740ms crassus rom 01 test pour_test
+ 37s 900ms crassus rom 01 test pour_test
+ 37s 900ms crassus rom 01 test pour_test
+ 38s 70ms crassus rom 01 test pour_test
+ 38s 70ms crassus rom 01 test pour_test
+ 38s 230ms crassus rom 01 test pour_test
+ 38s 230ms crassus rom 01 test pour_test
+ 38s 410ms crassus rom 01 test pour_test
+ 38s 410ms crassus rom 01 test pour_test
+ 38s 580ms crassus rom 01 test pour_test
+ 38s 580ms crassus rom 01 test pour_test
+ 38s 740ms crassus rom 01 test pour_test
+ 38s 740ms crassus rom 01 test pour_test
+ 38s 920ms crassus rom 01 test pour_test
+ 38s 920ms crassus rom 01 test pour_test
+ 39s 90ms crassus rom 01 test pour_test
+ 39s 90ms crassus rom 01 test pour_test
+ 39s 260ms crassus rom 01 test pour_test
+ 39s 260ms crassus rom 01 test pour_test
+ 39s 430ms crassus rom 01 test pour_test
+ 39s 430ms crassus rom 01 test pour_test
+ 39s 590ms crassus rom 01 test pour_test
+ 39s 590ms crassus rom 01 test pour_test
+ 39s 760ms crassus rom 01 test pour_test
+ 39s 760ms crassus rom 01 test pour_test
+ 39s 920ms crassus rom 01 test pour_test
+ 39s 920ms crassus rom 01 test pour_test
+ 40s 80ms crassus rom 01 test pour_test
+ 40s 80ms crassus rom 01 test pour_test
+ 40s 250ms crassus rom 01 test pour_test
+ 40s 250ms crassus rom 01 test pour_test
+ 40s 420ms crassus rom 01 test pour_test
+ 40s 420ms crassus rom 01 test pour_test
+ 40s 590ms crassus rom 01 test pour_test
+ 40s 590ms crassus rom 01 test pour_test
+ 40s 750ms crassus rom 01 test pour_test
+ 40s 750ms crassus rom 01 test pour_test
+ 40s 910ms crassus rom 01 test pour_test
+ 40s 910ms crassus rom 01 test pour_test
+ 41s 80ms crassus rom 01 test pour_test
+ 41s 80ms crassus rom 01 test pour_test
+ 41s 250ms crassus rom 01 test pour_test
+ 41s 250ms crassus rom 01 test pour_test
+ 41s 420ms crassus rom 01 test pour_test
+ 41s 420ms crassus rom 01 test pour_test
+ 41s 580ms crassus rom 01 test pour_test
+ 41s 580ms crassus rom 01 test pour_test
+ 41s 740ms crassus rom 01 test pour_test
+ 41s 740ms crassus rom 01 test pour_test
+ 41s 910ms crassus rom 01 test pour_test
+ 41s 910ms crassus rom 01 test pour_test
+ 42s 80ms crassus rom 01 test pour_test
+ 42s 80ms crassus rom 01 test pour_test
+ 42s 250ms crassus rom 01 test pour_test
+ 42s 250ms crassus rom 01 test pour_test
+ 42s 410ms crassus rom 01 test pour_test
+ 42s 410ms crassus rom 01 test pour_test
+ 42s 580ms crassus rom 01 test pour_test
+ 42s 580ms crassus rom 01 test pour_test
+ 42s 750ms crassus rom 01 test pour_test
+ 42s 750ms crassus rom 01 test pour_test
+ 42s 920ms crassus rom 01 test pour_test
+ 42s 920ms crassus rom 01 test pour_test
+ 43s 80ms crassus rom 01 test pour_test
+ 43s 80ms crassus rom 01 test pour_test
+ 43s 250ms crassus rom 01 test pour_test
+ 43s 250ms crassus rom 01 test pour_test
+ 43s 420ms crassus rom 01 test pour_test
+ 43s 420ms crassus rom 01 test pour_test
+ 43s 590ms crassus rom 01 test pour_test
+ 43s 590ms crassus rom 01 test pour_test
+ 43s 760ms crassus rom 01 test pour_test
+ 43s 760ms crassus rom 01 test pour_test
+ 43s 920ms crassus rom 01 test pour_test
+ 43s 920ms crassus rom 01 test pour_test
+ 44s 90ms crassus rom 01 test pour_test
+ 44s 90ms crassus rom 01 test pour_test
+ 44s 250ms crassus rom 01 test pour_test
+ 44s 250ms crassus rom 01 test pour_test
+ 44s 420ms crassus rom 01 test pour_test
+ 44s 420ms crassus rom 01 test pour_test
+ 44s 590ms crassus rom 01 test pour_test
+ 44s 590ms crassus rom 01 test pour_test
+ 44s 760ms crassus rom 01 test pour_test
+ 44s 760ms crassus rom 01 test pour_test
+ 44s 940ms crassus rom 01 test pour_test
+ 44s 940ms crassus rom 01 test pour_test
+ 45s 110ms crassus rom 01 test pour_test
+ 45s 110ms crassus rom 01 test pour_test
+ 45s 270ms crassus rom 01 test pour_test
+ 45s 270ms crassus rom 01 test pour_test
+ 45s 450ms crassus rom 01 test pour_test
+ 45s 450ms crassus rom 01 test pour_test
+ 45s 640ms crassus rom 01 test pour_test
+ 45s 640ms crassus rom 01 test pour_test
+ 45s 810ms crassus rom 01 test pour_test
+ 45s 810ms crassus rom 01 test pour_test
+ 45s 980ms crassus rom 01 test pour_test
+ 45s 980ms crassus rom 01 test pour_test
+ 46s 140ms crassus rom 01 test pour_test
+ 46s 140ms crassus rom 01 test pour_test
+ 46s 310ms crassus rom 01 test pour_test
+ 46s 310ms crassus rom 01 test pour_test
+ 46s 480ms crassus rom 01 test pour_test
+ 46s 480ms crassus rom 01 test pour_test
+ 46s 650ms crassus rom 01 test pour_test
+ 46s 650ms crassus rom 01 test pour_test
+ 46s 810ms crassus rom 01 test pour_test
+ 46s 810ms crassus rom 01 test pour_test
+ 46s 980ms crassus rom 01 test pour_test
+ 46s 980ms crassus rom 01 test pour_test
+ 47s 140ms crassus rom 01 test pour_test
+ 47s 140ms crassus rom 01 test pour_test
+ 47s 300ms crassus rom 01 test pour_test
+ 47s 300ms crassus rom 01 test pour_test
+ 47s 460ms crassus rom 01 test pour_test
+ 47s 460ms crassus rom 01 test pour_test
+ 47s 630ms crassus rom 01 test pour_test
+ 47s 630ms crassus rom 01 test pour_test
+ 47s 800ms crassus rom 01 test pour_test
+ 47s 800ms crassus rom 01 test pour_test
+ 47s 970ms crassus rom 01 test pour_test
+ 47s 970ms crassus rom 01 test pour_test
+ 48s 150ms crassus rom 01 test pour_test
+ 48s 150ms crassus rom 01 test pour_test
+ 48s 320ms crassus rom 01 test pour_test
+ 48s 320ms crassus rom 01 test pour_test
+ 48s 490ms crassus rom 01 test pour_test
+ 48s 490ms crassus rom 01 test pour_test
+ 48s 650ms crassus rom 01 test pour_test
+ 48s 650ms crassus rom 01 test pour_test
+ 48s 820ms crassus rom 01 test pour_test
+ 48s 820ms crassus rom 01 test pour_test
+ 48s 980ms crassus rom 01 test pour_test
+ 48s 980ms crassus rom 01 test pour_test
+ 49s 150ms crassus rom 01 test pour_test
+ 49s 150ms crassus rom 01 test pour_test
+ 49s 310ms crassus rom 01 test pour_test
+ 49s 310ms crassus rom 01 test pour_test
+ 49s 480ms crassus rom 01 test pour_test
+ 49s 480ms crassus rom 01 test pour_test
+ 49s 650ms crassus rom 01 test pour_test
+ 49s 650ms crassus rom 01 test pour_test
+ 49s 830ms crassus rom 01 test pour_test
+ 49s 830ms crassus rom 01 test pour_test
+ 49s 990ms crassus rom 01 test pour_test
+ 49s 990ms crassus rom 01 test pour_test
+ 50s 160ms crassus rom 01 test pour_test
+ 50s 160ms crassus rom 01 test pour_test
+ 50s 320ms crassus rom 01 test pour_test
+ 50s 320ms crassus rom 01 test pour_test
+ 50s 500ms crassus rom 01 test pour_test
+ 50s 500ms crassus rom 01 test pour_test
+ 50s 670ms crassus rom 01 test pour_test
+ 50s 670ms crassus rom 01 test pour_test
+ 50s 840ms crassus rom 01 test pour_test
+ 50s 840ms crassus rom 01 test pour_test
+ 51s 0ms crassus rom 01 test pour_test
+ 51s 0ms crassus rom 01 test pour_test
+ 51s 180ms crassus rom 01 test pour_test
+ 51s 180ms crassus rom 01 test pour_test
+ 51s 350ms crassus rom 01 test pour_test
+ 51s 350ms crassus rom 01 test pour_test
+ 51s 510ms crassus rom 01 test pour_test
+ 51s 510ms crassus rom 01 test pour_test
+ 51s 670ms crassus rom 01 test pour_test
+ 51s 670ms crassus rom 01 test pour_test
+ 51s 850ms crassus rom 01 test pour_test
+ 51s 850ms crassus rom 01 test pour_test
+ 52s 20ms crassus rom 01 test pour_test
+ 52s 20ms crassus rom 01 test pour_test
+ 52s 190ms crassus rom 01 test pour_test
+ 52s 190ms crassus rom 01 test pour_test
+ 52s 360ms crassus rom 01 test pour_test
+ 52s 360ms crassus rom 01 test pour_test
+ 52s 530ms crassus rom 01 test pour_test
+ 52s 530ms crassus rom 01 test pour_test
+ 52s 690ms crassus rom 01 test pour_test
+ 52s 690ms crassus rom 01 test pour_test
+ 52s 860ms crassus rom 01 test pour_test
+ 52s 860ms crassus rom 01 test pour_test
+ 53s 30ms crassus rom 01 test pour_test
+ 53s 30ms crassus rom 01 test pour_test
+ 53s 200ms crassus rom 01 test pour_test
+ 53s 200ms crassus rom 01 test pour_test
+ 53s 360ms crassus rom 01 test pour_test
+ 53s 360ms crassus rom 01 test pour_test
+ 53s 520ms crassus rom 01 test pour_test
+ 53s 520ms crassus rom 01 test pour_test
+ 53s 690ms crassus rom 01 test pour_test
+ 53s 690ms crassus rom 01 test pour_test
+ 53s 860ms crassus rom 01 test pour_test
+ 53s 860ms crassus rom 01 test pour_test
+ 54s 30ms crassus rom 01 test pour_test
+ 54s 30ms crassus rom 01 test pour_test
+ 54s 200ms crassus rom 01 test pour_test
+ 54s 200ms crassus rom 01 test pour_test
+ 54s 360ms crassus rom 01 test pour_test
+ 54s 360ms crassus rom 01 test pour_test
+ 54s 520ms crassus rom 01 test pour_test
+ 54s 520ms crassus rom 01 test pour_test
+ 54s 690ms crassus rom 01 test pour_test
+ 54s 690ms crassus rom 01 test pour_test
+ 54s 860ms crassus rom 01 test pour_test
+ 54s 860ms crassus rom 01 test pour_test
+ 55s 30ms crassus rom 01 test pour_test
+ 55s 30ms crassus rom 01 test pour_test
+ 55s 200ms crassus rom 01 test pour_test
+ 55s 200ms crassus rom 01 test pour_test
+ 55s 370ms crassus rom 01 test pour_test
+ 55s 370ms crassus rom 01 test pour_test
+ 55s 540ms crassus rom 01 test pour_test
+ 55s 540ms crassus rom 01 test pour_test
+ 55s 710ms crassus rom 01 test pour_test
+ 55s 710ms crassus rom 01 test pour_test
+ 55s 870ms crassus rom 01 test pour_test
+ 55s 870ms crassus rom 01 test pour_test
+ 56s 40ms crassus rom 01 test pour_test
+ 56s 40ms crassus rom 01 test pour_test
+ 56s 200ms crassus rom 01 test pour_test
+ 56s 200ms crassus rom 01 test pour_test
+ 56s 370ms crassus rom 01 test pour_test
+ 56s 370ms crassus rom 01 test pour_test
+ 56s 540ms crassus rom 01 test pour_test
+ 56s 540ms crassus rom 01 test pour_test
+ 56s 710ms crassus rom 01 test pour_test
+ 56s 710ms crassus rom 01 test pour_test
+ 56s 890ms crassus rom 01 test pour_test
+ 56s 890ms crassus rom 01 test pour_test
+ 57s 50ms crassus rom 01 test pour_test
+ 57s 50ms crassus rom 01 test pour_test
+ 57s 210ms crassus rom 01 test pour_test
+ 57s 210ms crassus rom 01 test pour_test
+ 57s 390ms crassus rom 01 test pour_test
+ 57s 390ms crassus rom 01 test pour_test
+ 57s 570ms crassus rom 01 test pour_test
+ 57s 570ms crassus rom 01 test pour_test
+ 57s 730ms crassus rom 01 test pour_test
+ 57s 730ms crassus rom 01 test pour_test
+ 57s 900ms crassus rom 01 test pour_test
+ 57s 900ms crassus rom 01 test pour_test
+ 58s 60ms crassus rom 01 test pour_test
+ 58s 60ms crassus rom 01 test pour_test
+ 58s 230ms crassus rom 01 test pour_test
+ 58s 230ms crassus rom 01 test pour_test
+ 58s 390ms crassus rom 01 test pour_test
+ 58s 390ms crassus rom 01 test pour_test
+ 58s 570ms crassus rom 01 test pour_test
+ 58s 570ms crassus rom 01 test pour_test
+ 58s 750ms crassus rom 01 test pour_test
+ 58s 750ms crassus rom 01 test pour_test
+ 58s 920ms crassus rom 01 test pour_test
+ 58s 920ms crassus rom 01 test pour_test
+ 59s 80ms crassus rom 01 test pour_test
+ 59s 80ms crassus rom 01 test pour_test
+ 59s 250ms crassus rom 01 test pour_test
+ 59s 250ms crassus rom 01 test pour_test
+ 59s 420ms crassus rom 01 test pour_test
+ 59s 420ms crassus rom 01 test pour_test
+ 59s 600ms crassus rom 01 test pour_test
+ 59s 600ms crassus rom 01 test pour_test
+ 59s 770ms crassus rom 01 test pour_test
+ 59s 770ms crassus rom 01 test pour_test
+ 59s 930ms crassus rom 01 test pour_test
+ 59s 930ms crassus rom 01 test pour_test
+ 1min 0s 100ms crassus rom 01 test pour_test
+ 1min 0s 100ms crassus rom 01 test pour_test
+ 1min 0s 270ms crassus rom 01 test pour_test
+ 1min 0s 270ms crassus rom 01 test pour_test
+ 1min 0s 440ms crassus rom 01 test pour_test
+ 1min 0s 440ms crassus rom 01 test pour_test
+ 1min 0s 610ms crassus rom 01 test pour_test
+ 1min 0s 610ms crassus rom 01 test pour_test
+ 1min 0s 780ms crassus rom 01 test pour_test
+ 1min 0s 780ms crassus rom 01 test pour_test
+ 1min 0s 950ms crassus rom 01 test pour_test
+ 1min 0s 950ms crassus rom 01 test pour_test
+ 1min 1s 110ms crassus rom 01 test pour_test
+ 1min 1s 110ms crassus rom 01 test pour_test
+ 1min 1s 270ms crassus rom 01 test pour_test
+ 1min 1s 270ms crassus rom 01 test pour_test
+ 1min 1s 440ms crassus rom 01 test pour_test
+ 1min 1s 440ms crassus rom 01 test pour_test
+ 1min 1s 610ms crassus rom 01 test pour_test
+ 1min 1s 610ms crassus rom 01 test pour_test
+ 1min 1s 770ms crassus rom 01 test pour_test
+ 1min 1s 770ms crassus rom 01 test pour_test
+ 1min 1s 930ms crassus rom 01 test pour_test
+ 1min 1s 930ms crassus rom 01 test pour_test
+ 1min 2s 110ms crassus rom 01 test pour_test
+ 1min 2s 110ms crassus rom 01 test pour_test
+ 1min 2s 280ms crassus rom 01 test pour_test
+ 1min 2s 280ms crassus rom 01 test pour_test
+ 1min 2s 440ms crassus rom 01 test pour_test
+ 1min 2s 440ms crassus rom 01 test pour_test
+ 1min 2s 610ms crassus rom 01 test pour_test
+ 1min 2s 610ms crassus rom 01 test pour_test
+ 1min 2s 790ms crassus rom 01 test pour_test
+ 1min 2s 790ms crassus rom 01 test pour_test
+ 1min 2s 960ms crassus rom 01 test pour_test
+ 1min 2s 960ms crassus rom 01 test pour_test
+ 1min 3s 120ms crassus rom 01 test pour_test
+ 1min 3s 120ms crassus rom 01 test pour_test
+ 1min 3s 290ms crassus rom 01 test pour_test
+ 1min 3s 290ms crassus rom 01 test pour_test
+ 1min 3s 450ms crassus rom 01 test pour_test
+ 1min 3s 450ms crassus rom 01 test pour_test
+ 1min 3s 620ms crassus rom 01 test pour_test
+ 1min 3s 620ms crassus rom 01 test pour_test
+ 1min 3s 790ms crassus rom 01 test pour_test
+ 1min 3s 790ms crassus rom 01 test pour_test
+ 1min 3s 960ms crassus rom 01 test pour_test
+ 1min 3s 960ms crassus rom 01 test pour_test
+ 1min 4s 120ms crassus rom 01 test pour_test
+ 1min 4s 120ms crassus rom 01 test pour_test
+ 1min 4s 290ms crassus rom 01 test pour_test
+ 1min 4s 290ms crassus rom 01 test pour_test
+ 1min 4s 460ms crassus rom 01 test pour_test
+ 1min 4s 460ms crassus rom 01 test pour_test
+ 1min 4s 630ms crassus rom 01 test pour_test
+ 1min 4s 630ms crassus rom 01 test pour_test
+ 1min 4s 800ms crassus rom 01 test pour_test
+ 1min 4s 800ms crassus rom 01 test pour_test
+ 1min 4s 960ms crassus rom 01 test pour_test
+ 1min 4s 960ms crassus rom 01 test pour_test
+ 1min 5s 130ms crassus rom 01 test pour_test
+ 1min 5s 130ms crassus rom 01 test pour_test
+ 1min 5s 300ms crassus rom 01 test pour_test
+ 1min 5s 300ms crassus rom 01 test pour_test
+ 1min 5s 470ms crassus rom 01 test pour_test
+ 1min 5s 470ms crassus rom 01 test pour_test
+ 1min 5s 640ms crassus rom 01 test pour_test
+ 1min 5s 640ms crassus rom 01 test pour_test
+ 1min 5s 800ms crassus rom 01 test pour_test
+ 1min 5s 800ms crassus rom 01 test pour_test
+ 1min 5s 970ms crassus rom 01 test pour_test
+ 1min 5s 970ms crassus rom 01 test pour_test
+ 1min 6s 140ms crassus rom 01 test pour_test
+ 1min 6s 140ms crassus rom 01 test pour_test
+ 1min 6s 320ms crassus rom 01 test pour_test
+ 1min 6s 320ms crassus rom 01 test pour_test
+ 1min 6s 490ms crassus rom 01 test pour_test
+ 1min 6s 490ms crassus rom 01 test pour_test
+ 1min 6s 660ms crassus rom 01 test pour_test
+ 1min 6s 660ms crassus rom 01 test pour_test
+ 1min 6s 820ms crassus rom 01 test pour_test
+ 1min 6s 820ms crassus rom 01 test pour_test
+ 1min 6s 990ms crassus rom 01 test pour_test
+ 1min 6s 990ms crassus rom 01 test pour_test
+ 1min 7s 150ms crassus rom 01 test pour_test
+ 1min 7s 150ms crassus rom 01 test pour_test
+ 1min 7s 310ms crassus rom 01 test pour_test
+ 1min 7s 310ms crassus rom 01 test pour_test
+ 1min 7s 480ms crassus rom 01 test pour_test
+ 1min 7s 480ms crassus rom 01 test pour_test
+ 1min 7s 640ms crassus rom 01 test pour_test
+ 1min 7s 640ms crassus rom 01 test pour_test
+ 1min 7s 810ms crassus rom 01 test pour_test
+ 1min 7s 810ms crassus rom 01 test pour_test
+ 1min 7s 980ms crassus rom 01 test pour_test
+ 1min 7s 980ms crassus rom 01 test pour_test
+ 1min 8s 150ms crassus rom 01 test pour_test
+ 1min 8s 150ms crassus rom 01 test pour_test
+ 1min 8s 310ms crassus rom 01 test pour_test
+ 1min 8s 310ms crassus rom 01 test pour_test
+ 1min 8s 480ms crassus rom 01 test pour_test
+ 1min 8s 480ms crassus rom 01 test pour_test
+ 1min 8s 640ms crassus rom 01 test pour_test
+ 1min 8s 640ms crassus rom 01 test pour_test
+ 1min 8s 810ms crassus rom 01 test pour_test
+ 1min 8s 810ms crassus rom 01 test pour_test
+ 1min 8s 980ms crassus rom 01 test pour_test
+ 1min 8s 980ms crassus rom 01 test pour_test
+ 1min 9s 150ms crassus rom 01 test pour_test
+ 1min 9s 150ms crassus rom 01 test pour_test
+ 1min 9s 320ms crassus rom 01 test pour_test
+ 1min 9s 320ms crassus rom 01 test pour_test
+ 1min 9s 490ms crassus rom 01 test pour_test
+ 1min 9s 490ms crassus rom 01 test pour_test
+ 1min 9s 660ms crassus rom 01 test pour_test
+ 1min 9s 660ms crassus rom 01 test pour_test
+ 1min 9s 820ms crassus rom 01 test pour_test
+ 1min 9s 820ms crassus rom 01 test pour_test
+ 1min 9s 990ms crassus rom 01 test pour_test
+ 1min 9s 990ms crassus rom 01 test pour_test
+ 1min 10s 150ms crassus rom 01 test pour_test
+ 1min 10s 150ms crassus rom 01 test pour_test
+ 1min 10s 310ms crassus rom 01 test pour_test
+ 1min 10s 310ms crassus rom 01 test pour_test
+ 1min 10s 480ms crassus rom 01 test pour_test
+ 1min 10s 480ms crassus rom 01 test pour_test
+ 1min 10s 640ms crassus rom 01 test pour_test
+ 1min 10s 640ms crassus rom 01 test pour_test
+ 1min 10s 800ms crassus rom 01 test pour_test
+ 1min 10s 800ms crassus rom 01 test pour_test
+ 1min 10s 970ms crassus rom 01 test pour_test
+ 1min 10s 970ms crassus rom 01 test pour_test
+ 1min 11s 140ms crassus rom 01 test pour_test
+ 1min 11s 140ms crassus rom 01 test pour_test
+ 1min 11s 300ms crassus rom 01 test pour_test
+ 1min 11s 300ms crassus rom 01 test pour_test
+ 1min 11s 460ms crassus rom 01 test pour_test
+ 1min 11s 460ms crassus rom 01 test pour_test
+ 1min 11s 640ms crassus rom 01 test pour_test
+ 1min 11s 640ms crassus rom 01 test pour_test
+ 1min 11s 810ms crassus rom 01 test pour_test
+ 1min 11s 810ms crassus rom 01 test pour_test
+ 1min 11s 970ms crassus rom 01 test pour_test
+ 1min 11s 970ms crassus rom 01 test pour_test
+ 1min 12s 140ms crassus rom 01 test pour_test
+ 1min 12s 140ms crassus rom 01 test pour_test
+ 1min 12s 300ms crassus rom 01 test pour_test
+ 1min 12s 300ms crassus rom 01 test pour_test
+ 1min 12s 460ms crassus rom 01 test pour_test
+ 1min 12s 460ms crassus rom 01 test pour_test
+ 1min 12s 640ms crassus rom 01 test pour_test
+ 1min 12s 640ms crassus rom 01 test pour_test
+ 1min 12s 800ms crassus rom 01 test pour_test
+ 1min 12s 800ms crassus rom 01 test pour_test
+ 1min 12s 970ms crassus rom 01 test pour_test
+ 1min 12s 970ms crassus rom 01 test pour_test
+ 1min 13s 130ms crassus rom 01 test pour_test
+ 1min 13s 130ms crassus rom 01 test pour_test
+ 1min 13s 300ms crassus rom 01 test pour_test
+ 1min 13s 300ms crassus rom 01 test pour_test
+ 1min 13s 470ms crassus rom 01 test pour_test
+ 1min 13s 470ms crassus rom 01 test pour_test
+ 1min 13s 630ms crassus rom 01 test pour_test
+ 1min 13s 630ms crassus rom 01 test pour_test
+ 1min 13s 800ms crassus rom 01 test pour_test
+ 1min 13s 800ms crassus rom 01 test pour_test
+ 1min 13s 970ms crassus rom 01 test pour_test
+ 1min 13s 970ms crassus rom 01 test pour_test
+ 1min 14s 140ms crassus rom 01 test pour_test
+ 1min 14s 140ms crassus rom 01 test pour_test
+ 1min 14s 310ms crassus rom 01 test pour_test
+ 1min 14s 310ms crassus rom 01 test pour_test
+ 1min 14s 470ms crassus rom 01 test pour_test
+ 1min 14s 470ms crassus rom 01 test pour_test
+ 1min 14s 630ms crassus rom 01 test pour_test
+ 1min 14s 630ms crassus rom 01 test pour_test
+ 1min 14s 800ms crassus rom 01 test pour_test
+ 1min 14s 800ms crassus rom 01 test pour_test
+ 1min 14s 970ms crassus rom 01 test pour_test
+ 1min 14s 970ms crassus rom 01 test pour_test
+ 1min 15s 130ms crassus rom 01 test pour_test
+ 1min 15s 130ms crassus rom 01 test pour_test
+ 1min 15s 300ms crassus rom 01 test pour_test
+ 1min 15s 300ms crassus rom 01 test pour_test
+ 1min 15s 460ms crassus rom 01 test pour_test
+ 1min 15s 460ms crassus rom 01 test pour_test
+ 1min 15s 620ms crassus rom 01 test pour_test
+ 1min 15s 620ms crassus rom 01 test pour_test
+ 1min 15s 790ms crassus rom 01 test pour_test
+ 1min 15s 790ms crassus rom 01 test pour_test
+ 1min 15s 960ms crassus rom 01 test pour_test
+ 1min 15s 960ms crassus rom 01 test pour_test
+ 1min 16s 120ms crassus rom 01 test pour_test
+ 1min 16s 120ms crassus rom 01 test pour_test
+ 1min 16s 300ms crassus rom 01 test pour_test
+ 1min 16s 300ms crassus rom 01 test pour_test
+ 1min 16s 460ms crassus rom 01 test pour_test
+ 1min 16s 460ms crassus rom 01 test pour_test
+ 1min 16s 620ms crassus rom 01 test pour_test
+ 1min 16s 620ms crassus rom 01 test pour_test
+ 1min 16s 780ms crassus rom 01 test pour_test
+ 1min 16s 780ms crassus rom 01 test pour_test
+ 1min 16s 950ms crassus rom 01 test pour_test
+ 1min 16s 950ms crassus rom 01 test pour_test
+ 1min 17s 130ms crassus rom 01 test pour_test
+ 1min 17s 130ms crassus rom 01 test pour_test
+ 1min 17s 300ms crassus rom 01 test pour_test
+ 1min 17s 300ms crassus rom 01 test pour_test
+ 1min 17s 470ms crassus rom 01 test pour_test
+ 1min 17s 470ms crassus rom 01 test pour_test
+ 1min 17s 630ms crassus rom 01 test pour_test
+ 1min 17s 630ms crassus rom 01 test pour_test
+ 1min 17s 800ms crassus rom 01 test pour_test
+ 1min 17s 800ms crassus rom 01 test pour_test
+ 1min 17s 960ms crassus rom 01 test pour_test
+ 1min 17s 960ms crassus rom 01 test pour_test
+ 1min 18s 130ms crassus rom 01 test pour_test
+ 1min 18s 130ms crassus rom 01 test pour_test
+ 1min 18s 290ms crassus rom 01 test pour_test
+ 1min 18s 290ms crassus rom 01 test pour_test
+ 1min 18s 460ms crassus rom 01 test pour_test
+ 1min 18s 460ms crassus rom 01 test pour_test
+ 1min 18s 620ms crassus rom 01 test pour_test
+ 1min 18s 620ms crassus rom 01 test pour_test
+ 1min 18s 790ms crassus rom 01 test pour_test
+ 1min 18s 790ms crassus rom 01 test pour_test
+ 1min 18s 960ms crassus rom 01 test pour_test
+ 1min 18s 960ms crassus rom 01 test pour_test
+ 1min 19s 120ms crassus rom 01 test pour_test
+ 1min 19s 120ms crassus rom 01 test pour_test
+ 1min 19s 300ms crassus rom 01 test pour_test
+ 1min 19s 300ms crassus rom 01 test pour_test
+ 1min 19s 460ms crassus rom 01 test pour_test
+ 1min 19s 460ms crassus rom 01 test pour_test
+ 1min 19s 620ms crassus rom 01 test pour_test
+ 1min 19s 620ms crassus rom 01 test pour_test
+ 1min 19s 790ms crassus rom 01 test pour_test
+ 1min 19s 790ms crassus rom 01 test pour_test
+ 1min 19s 960ms crassus rom 01 test pour_test
+ 1min 19s 960ms crassus rom 01 test pour_test
+ 1min 20s 130ms crassus rom 01 test pour_test
+ 1min 20s 130ms crassus rom 01 test pour_test
