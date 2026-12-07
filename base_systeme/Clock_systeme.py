@@ -1,6 +1,7 @@
 import pygame
 from datetime import *
-class Gestion_de_la_clock:
+from base_systeme.gestion_erreur import raport_erreur
+class Clock:
     def __init__(self,frame,mv=1):
         self.horloge=pygame.time.Clock()
         self.multiplicateur_vitesse=mv
@@ -12,26 +13,38 @@ class Gestion_de_la_clock:
         self.chrono=self.chrono+timedelta(milliseconds=(temps_ecoule_enms*self.multiplicateur_vitesse))
         return temps_ecoule_final
     def get_temps(self):
-        milisecondes=(self.chrono.microseconds//1000)
-        minutes=self.chrono.seconds//60
-        secondes=0
-        if ((self.chrono.seconds-minutes*60)>0):
-         secondes=self.chrono.seconds-minutes*60
-        if (minutes!=0):
-         temps=str(minutes) +'min '+str(secondes)+'s '+str(milisecondes)+'ms'
-        else:
-         if (secondes!=0):
-          temps=str(secondes)+'s '+str(milisecondes)+'ms'
+        if (self.chrono.total_seconds()<3600):
+         milisecondes=(self.chrono.microseconds//1000)
+         minutes=self.chrono.seconds//60
+         secondes=0
+         if ((self.chrono.seconds-minutes*60)>0):
+          secondes=self.chrono.seconds-minutes*60
+         if (minutes!=0):
+          temps=str(minutes) +'min '+str(secondes)+'s '+str(milisecondes)+'ms'
          else:
-            temps=str(milisecondes)+'ms'
-        return str(temps)
+          if (secondes!=0):
+           temps=str(secondes)+'s '+str(milisecondes)+'ms'
+          else:
+           temps=str(milisecondes)+'ms'
+         return str(temps)
+        else:
+           partie:str="Clock"
+           nom:str="la simulation a dépassé 1 heure"
+           niveau:int=1
+           raport_erreur(partie,nom,niveau)
     def get_temps2(self):
-            minutes=self.chrono.seconds//60
-            secondes=0
-            if ((self.chrono.seconds-minutes*60)>0):
-             secondes=self.chrono.seconds-minutes*60
-            temps=str(minutes) +':'+str(secondes)
-            return str(temps)
+            if (self.chrono.total_seconds()<3600):
+             minutes=self.chrono.seconds//60
+             secondes=0
+             if ((self.chrono.seconds-minutes*60)>0):
+              secondes=self.chrono.seconds-minutes*60 #la simulation dure moins d'1h normalement
+             temps=str(minutes) +':'+str(secondes)
+             return str(temps)
+            else:
+               partie:str="Clock"
+               nom:str="la simulation a dépassé 1 heure"
+               niveau:int=1
+               raport_erreur(partie,nom,niveau)
     def changer_vitesse(self,mv):
         self.multiplicateur_vitesse=mv
     def reinitialiser_clock(self,frame,mv=1):

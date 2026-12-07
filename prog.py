@@ -1,19 +1,17 @@
 import pygame
 from base_systeme.enregistrer_log import *
 from moteur_graphique.engine import Engine
-log=Enregistrer_Log()
-#log.enregistrer('05m56s:','crassus','rom','01','test','pour_test')
-#log.enregistrer('05m57s:','crassus','rom','01','test','pour_test')
-#log.sauvegarder()
+from base_systeme.Clock_systeme import Clock
+from base_systeme.gestion_erreur import initialisationRE,raport_erreur
 class Prog:
     def __init__(self) -> None:
         self.width = 1280
         self.height = 720
-
         self.engine = Engine(self.width, self.height, "test")
-        self.clock = pygame.time.Clock()
-
+        self.log=Enregistrer_Log()
+        self.clock=Clock()
     def init_prog(self) -> None:
+        initialisationRE(self,self.log)
         self.engine.init_engine()
 
     def run(self) -> None:
@@ -29,7 +27,8 @@ class Prog:
 
             pygame.display.flip()
 
-            self.clock.tick(60)
+            self.clock.actualiser_clock()
 
     def quit_prog(self) -> None:
+        self.running=False
         self.engine.quit()

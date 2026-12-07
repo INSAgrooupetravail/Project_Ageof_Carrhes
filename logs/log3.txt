@@ -1,0 +1,2 @@
+--------------------decisions de l'ia du 7/12 termine a 23:32 de la simulation numero 3--------------------
+dans entite_systeme : erreur pendant la génération deux unités(4 : legionnaire) et (3 : legionnaire) niveau 1
