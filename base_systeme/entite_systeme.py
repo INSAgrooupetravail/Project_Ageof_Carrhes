@@ -3,6 +3,7 @@ import math
 import random
 from base_systeme.map_systeme import map
 from base_systeme.donnees_entites import *
+from base_systeme.gestion_erreur import raport_erreur
 class Entite:
     def __init__(self, id,x:float,y:float,type:str,equipe:str):
         self.id = id
@@ -60,7 +61,7 @@ class Entite:
                     degats_bonus = degats_bonus+max(0,bonus_value - cible.bonus_armor[type]) 
              degats_par_coup=max(1,(degats_initiaux+degats_bonus))
              degats_totaux=(self.attaque_multiple*degats_par_coup)
-             cible.recevoir_dégats(degats_totaux)
+             cible.recevoir_degats(degats_totaux)
             else:
                 return False
     def lancement_animation(self,cible:Entite):
@@ -71,7 +72,7 @@ class Entite:
             return "success"
         else:
             return "error"
-    def recevoir_dégats(self,degats_totaux):
+    def recevoir_degats(self,degats_totaux):
         self.pv=self.pv-degats_totaux
         if self.pv <= 0:
             self.vivant=False
@@ -145,17 +146,27 @@ class Unite(Entite):
                 nouveauy=(intermedy/distance*pas_a_parcourir)
                 futurx=self.x+nouveaux #après un temps delta que j'ai appellé nouveaux
                 futury=self.y+nouveauy
-                self.mise_a_jour_orientation(intermedx,intermedy)
-                if not (self.verifier_limites_OK(futurx,futury,carte)):
-                 futurx,futury=self.appliquer_hors_limite(futurx,futury,carte)   
+                self.mise_a_jour_orientation(intermedx,intermedy)   
                 for autre_Entite in autres_entites:
                     if autre_Entite is self or not autre_Entite.vivant:
                         continue
-                    distance_future=math.hypot(futurx-autre_Entite.x,futury-autre_Entite.y)
+                    dx=futurx-autre_Entite.x
+                    dy=futury-autre_Entite.y
+                    distance_future=math.hypot(dx,dy)
                     rayon_min=self.hitbox+autre_Entite.hitbox
-                    if distance_future<rayon_min:  #test de collision puisque les Unites ne peuvent pas se chevaucher
-                        return "error"
-                        #aucun changement de position
+                    if distance_future<rayon_min:
+                        if (distance_future!=0):                                          #test de collision puisque les Unites ne peuvent pas se chevaucher
+                         bugchevauche=rayon_min-distance_future
+                         facteur=0.5 if self.gen_type=="Unites"else 1.0
+                         futurx=futurx+(dx/distance_future)*bugchevauche*facteur
+                         futury=futury+(dy/distance_future)*bugchevauche*facteur
+                        else:
+                            partie="entite_systeme"
+                            erreur="erreur pendant la génération deux unités("+str(autre_Entite.id)+" : "+str(autre_Entite.type)+") et ("+str(self.id)+" : "+str(self.type)+")"
+                            niveau=1
+                            raport_erreur(partie,erreur,niveau)
+                if not (self.verifier_limites_OK(futurx,futury,carte)):
+                 futurx,futury=self.appliquer_hors_limite(futurx,futury,carte)                               #glissement comme ça plus de blocage à gérer pour la suite (ne règle pas un problème de spawn renvoie une erreur si le spawn est incorrect)
                 self.x=futurx
                 self.y=futury
         return 0
@@ -179,7 +190,7 @@ class Unite(Entite):
               if type==cible.gen_type:
                if random.random()<=proba: #entre 0 et 1 donc si  infétrieur à 0.8 on  est bien à 80% de chance d'avoir - ou égal à 0.8
                 degats_totaux=max(1,(degats_initiaux+degats_bonus))
-                cible.recevoir_dégats(degats_totaux)
+                cible.recevoir_degats(degats_totaux)
                else:
                 return False
      else:
@@ -276,7 +287,7 @@ class Cataphractaire_Elite(Unite):
                 if type in cible.bonus_armor:
                     degats_bonus = degats_bonus+max(0,bonus_value - cible.bonus_armor[type]) 
              degats_totaux=max(1,(degats_initiaux+degats_bonus))
-             cible.recevoir_dégats(degats_totaux)
+             cible.recevoir_degats(degats_totaux)
              for element in autres_Entites:
                   if element is not self and element.vivant and element.gen_type==self.gen_type and element.equipe!=self.equipe and element is not cible:
                    if self.distance_avec(element)<=0.75:
@@ -291,7 +302,7 @@ class Cataphractaire_Elite(Unite):
                             if type in cible2.bonus_armor:
                                 degats_bonus = degats_bonus+max(0,bonus_value - cible2.bonus_armor[type]) 
                        degats_totaux=max(1,(degats_initiaux+degats_bonus))
-                       cible2.recevoir_dégats(degats_totaux)
+                       cible2.recevoir_degats(degats_totaux)
      else:
                 return False
 """ 
@@ -348,10 +359,10 @@ class Cataphractaire_Elite(Unite):
                     [Attaque]
                         #self.attack_base=float : stat d'attaque
                         #self.attack_type="melee"   : définit si l'attaque vise l'armure pierce ou melee
-                        #self.bonus_attacks={} : bonus qui s'applique sur l'armure du même nom dans bonus_armor (ici seul les Trebuchets ont des dégats bonus contre le chateau)
+                        #self.bonus_attacks={} : bonus qui s'applique sur l'armure du même nom dans bonus_armor (ici seul les Trebuchets ont des degats bonus contre le chateau)
                         #self.portee=float : portée maximum de l'attaque
                         #self.portee_min=float : attaque rendu possible seulement si l'Unite cible est plus loin ou égal à la porté min (les balistes n'attaquent pas au corps à corps)
-                        #self.attaque_multiple=int  : nombres d'attaques en même temps (utile pour le chateau qui doit tirer 5 flèches donc 5*les dégats d'une flèche)   
+                        #self.attaque_multiple=int  : nombres d'attaques en même temps (utile pour le chateau qui doit tirer 5 flèches donc 5*les degats d'une flèche)   
                     [durrée rechargement]            
                         self.reload=float :rechargement avant attaque
                         self.vitesse_animation=float : durrée animation_attaque

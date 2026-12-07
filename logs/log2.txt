@@ -1,0 +1,2 @@
+--------------------decisions de l'ia du 7/12 termine a 23:32 de la simulation numero 2--------------------
+dans Clock : la simulation a dépassé 1 heure niveau 1

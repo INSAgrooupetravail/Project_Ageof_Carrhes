@@ -1,0 +1,14 @@
+--------------------decisions de l'ia du 7/12 termine a 23:32 de la simulation numero 1--------------------
+00m01s Crassus rouge 1 deplacer_cohorte_1 avancer vers le chateau
+00m02s Crassus rouge 2 deplacer_cohorte_2 avancer vers le chateau
+00m03s Crassus rouge 3 deplacer_cohorte_3 avancer vers le chateau
+00m04s Crassus rouge 4 deplacer_cohorte_4 avancer vers le chateau
+00m05s Crassus rouge 5 deplacer_cohorte_5 avancer vers le chateau
+00m06s Crassus rouge 6 deplacer_cohorte_6 avancer vers le chateau
+00m07s Crassus rouge 7 deplacer_cohorte_7 avancer vers le chateau
+00m08s Crassus rouge 8 deplacer_cohorte_8 avancer vers le chateau
+00m09s Crassus rouge 9 deplacer_cohorte_9 avancer vers le chateau
+00m10s Crassus rouge 10 deplacer_cohorte_10 avancer vers le chateau
+00m11s Crassus rouge 11 deplacer_cohorte_11 avancer vers le chateau
+00m12s Crassus rouge 12 deplacer_cohorte_12 avancer vers le chateau
+réussite du programme
