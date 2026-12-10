@@ -8,10 +8,12 @@ class Prog:
         self.width = 1280
         self.height = 720
         self.engine = Engine(self.width, self.height, "test")
-        self.log=Enregistrer_Log()
-        self.clock=Clock()
+        self.liste_units = []
+        #self.log=Enregistrer_Log()
+        #self.clock=Clock()
+
     def init_prog(self) -> None:
-        initialisationRE(self,self.log)
+        #initialisationRE(self,self.log)
         self.engine.init_engine()
 
     def run(self) -> None:
@@ -23,11 +25,11 @@ class Prog:
 
             # Gestion de de la fenetre
 
-            self.engine.render()
+            self.engine.render(self.liste_units)
 
             pygame.display.flip()
 
-            self.clock.actualiser_clock()
+            #self.clock.actualiser_clock()
 
     def quit_prog(self) -> None:
         self.running=False
