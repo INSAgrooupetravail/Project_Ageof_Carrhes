@@ -9,11 +9,11 @@ class Prog:
         self.height = 720
         self.engine = Engine(self.width, self.height, "test")
         self.liste_units = []
-        #self.log=Enregistrer_Log()
-        #self.clock=Clock()
+        self.log=Enregistrer_Log()
+        self.clock=Clock(60)
 
     def init_prog(self) -> None:
-        #initialisationRE(self,self.log)
+        initialisationRE(self,self.log)
         self.engine.init_engine()
 
     def run(self) -> None:
@@ -29,8 +29,9 @@ class Prog:
 
             pygame.display.flip()
 
-            #self.clock.actualiser_clock()
+            dt=self.clock.actualiser_clock()
 
     def quit_prog(self) -> None:
         self.running=False
+        raport_erreur("n","n",0)
         self.engine.quit()
