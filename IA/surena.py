@@ -12,8 +12,8 @@ class Surena(GeneralTactique):
     nom = "SURENA"
 
     def __init__(self, equipe: str = PARTHES, agressivite: float = 50, prudence: float = 50,
-                 n_ailes: int = 2, n_lances: int = None):
-        super().__init__(equipe)
+                 n_ailes: int = 2, n_lances: int = None, carte=None, logger=None):
+        super().__init__(equipe, carte, logger)
         self.agressivite = agressivite
         self.prudence = prudence
         self.n_ailes = n_ailes
@@ -69,7 +69,6 @@ class Surena(GeneralTactique):
 
     def _commander_ailes(self, vue, trebuchets, legionnaires, groupes_romains, siege, temps) -> None:
         pris = []
-        chateau = vue.chateau
         for aile in self.ailes:
             portee = next(u for u in aile.unites if u.vivant).portee
             cible = min(trebuchets, key=lambda t: (t.pv, P.distance(aile.centre(), (t.x, t.y))))
@@ -159,7 +158,7 @@ class Surena(GeneralTactique):
         for treb in trebuchets:
             for i in range(12):
                 a = 2 * math.pi * i / 12
-                entree = (treb.x + 9.0 * math.cos(a), treb.y + 9.0 * math.sin(a))
+                entree = self.borner(treb.x + 9.0 * math.cos(a), treb.y + 9.0 * math.sin(a))
                 barrage = len(P.dans_le_couloir(entree, (treb.x, treb.y), legionnaires, 0.95))
                 soutien = len(P.dans_le_couloir(entree, (treb.x, treb.y), legionnaires, 3.0)) - barrage
                 cout = 2.0 * barrage + soutien
@@ -198,9 +197,9 @@ class Surena(GeneralTactique):
 
     def _lancer(self, lance, temps, pv, entree, proie) -> None:
         lance.etat, lance.depuis, lance.pv_depart = APPROCHE, temps, pv
-        lance.entree, lance.pietine = entree, proie
+        lance.entree, lance.pietine = self.borner(*entree), proie
         lance.posture = "tenir"
-        self.diriger(lance, entree[0], entree[1])
+        self.diriger(lance, lance.entree[0], lance.entree[1])
 
     def _replier(self, lance, siege, legionnaires, temps, raison) -> None:
         direction, point, _ = max(P.ouvertures(siege, self.distance_reserve + 2.0, legionnaires, 12),
@@ -228,9 +227,9 @@ class Surena(GeneralTactique):
         return [(ATTAQUER, chateau.id, min(cibles, key=priorite).id)]
 
 
-def surena_prudent(equipe: str = PARTHES) -> Surena:
-    return Surena(equipe, agressivite=20, prudence=85)
+def surena_prudent(equipe: str = PARTHES, carte=None, logger=None) -> Surena:
+    return Surena(equipe, agressivite=20, prudence=85, carte=carte, logger=logger)
 
 
-def surena_agressif(equipe: str = PARTHES) -> Surena:
-    return Surena(equipe, agressivite=90, prudence=25)
+def surena_agressif(equipe: str = PARTHES, carte=None, logger=None) -> Surena:
+    return Surena(equipe, agressivite=90, prudence=25, carte=carte, logger=logger)
