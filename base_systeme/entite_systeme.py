@@ -106,6 +106,8 @@ class Unite(Entite):
         self.direction_y:float=0
         self.gen_type:str="Unites"
         self.chance:dict[str,float]={"Buildings":1,"Unites":1}
+        self.cote=random.choice((-1.0,1.0)) #côté pour le glissement potentiel
+        self.compteur_blocage:int=0
     def verifier_limites_OK(self,x:float,y:float,carte:map):
         if carte.est_dans_la_carte(x,y,self.hitbox):
             return True
@@ -135,41 +137,86 @@ class Unite(Entite):
                 self.direction_y=-1
             else:
                 self.direction_y=0
+    def test_collision(self,x:float,y:float,autres_entites:list):  #pour réduire la taille de avancer
+        for autre_Entite in autres_entites:
+         if autre_Entite is self or not autre_Entite.vivant:
+            continue
+         dx=x-autre_Entite.x
+         dy=y-autre_Entite.y   
+         rayon_min=self.hitbox+autre_Entite.hitbox 
+         if (abs(dx)>rayon_min or abs(dy)>rayon_min): #si la valeur absolue de la distance entre 2 unités est plus grande que la distance minimale pas de collision
+            continue
+         if math.hypot(dx,dy)<rayon_min-1e-9: # le 10 puissance -9 pour éviter des bugs de calculs sur les flottants
+             return autre_Entite
+        return None 
+    def calcul_vecteur(self,x:float,y:float,x2:float,y2:float): #ce  sera plus court je crois
+        vectx:float=x2-x #vecteur de direction
+        vecty:float=y2-y
+        return vectx,vecty
+    def normalisation(self,vectx:float,vecty:float,distance:float):#normalisation pour avoir un vecteur unitaire
+        vdeplx=(vectx/distance) 
+        vdeply=(vecty/distance)
+        return vdeplx,vdeply
+    def calcul_distance(self,x:float,y:float):
+        distance=math.hypot(x,y)  #racine de X²+Y²=Distance
+        return distance
     def avancer(self,temps:float,autres_entites:list,carte:map):
         if self.vivant and self.vitesse>0 and self.cooldown_animation==0:
-            distance=math.hypot(self.destx-self.x,self.desty-self.y)                  
-            if distance>=0.05:
+            intermedx,intermedy=self.calcul_vecteur(self.x,self.y,self.destx,self.desty)
+            distance=self.calcul_distance(intermedx,intermedy)  
+            if distance>=0.005:
+                vdeplx,vdeply=self.normalisation(intermedx,intermedy,distance)
                 pas_a_parcourir=min(distance,self.vitesse*temps)
-                intermedx=(self.destx-self.x)
-                intermedy=(self.desty-self.y)
-                nouveaux=(intermedx/distance*pas_a_parcourir)
-                nouveauy=(intermedy/distance*pas_a_parcourir)
-                futurx=self.x+nouveaux #après un temps delta que j'ai appellé nouveaux
+                nouveaux=(vdeplx*pas_a_parcourir) #avancée en tuile selon x et y
+                nouveauy=(vdeply*pas_a_parcourir)
+                futurx=self.x+nouveaux 
                 futury=self.y+nouveauy
-                self.mise_a_jour_orientation(intermedx,intermedy)   
-                for autre_Entite in autres_entites:
-                    if autre_Entite is self or not autre_Entite.vivant:
-                        continue
-                    dx=futurx-autre_Entite.x
-                    dy=futury-autre_Entite.y
-                    distance_future=math.hypot(dx,dy)
-                    rayon_min=self.hitbox+autre_Entite.hitbox
-                    if distance_future<rayon_min:
-                        if (distance_future!=0):                                          #test de collision puisque les Unites ne peuvent pas se chevaucher
-                         bugchevauche=rayon_min-distance_future
-                         facteur=0.5 if self.gen_type=="Unites"else 1.0
-                         futurx=futurx+(dx/distance_future)*bugchevauche*facteur
-                         futury=futury+(dy/distance_future)*bugchevauche*facteur
-                        else:
+                self.mise_a_jour_orientation(intermedx,intermedy)
+                if not (self.verifier_limites_OK(futurx,futury,carte)):
+                  futurx,futury=self.appliquer_hors_limite(futurx,futury,carte)   
+                collisionneur=self.test_collision(futurx,futury,autres_entites)
+                if collisionneur is None:
+                  self.x=futurx
+                  self.y=futury
+                  return 0
+                else:
+                         dx,dy=self.calcul_vecteur(collisionneur.x,collisionneur.y,futurx,futury)
+                         distance_future=self.calcul_distance(dx,dy)
+                         if distance_future==0:
                             partie="entite_systeme"
-                            erreur="erreur pendant la génération deux unités("+str(autre_Entite.id)+" : "+str(autre_Entite.type)+") et ("+str(self.id)+" : "+str(self.type)+")"
+                            erreur="erreur pendant la génération deux unités("+str(collisionneur.id)+" : "+str(collisionneur.type)+") et ("+str(self.id)+" : "+str(self.type)+")"
                             niveau=1
                             raport_erreur(partie,erreur,niveau)
-                if not (self.verifier_limites_OK(futurx,futury,carte)):
-                 futurx,futury=self.appliquer_hors_limite(futurx,futury,carte)                               #glissement comme ça plus de blocage à gérer pour la suite (ne règle pas un problème de spawn renvoie une erreur si le spawn est incorrect)
-                self.x=futurx
-                self.y=futury
-        return 0
+                            return "error" # si l'apparition est mal faite une erreur sera renvoyé      
+                         nx,ny=self.normalisation(dx,dy,distance_future) 
+                         tx,ty=ny,-nx #vecteur tangente perpendiculaire à la normale (cf meca)
+                         pscalaire=nouveaux*tx+nouveauy*ty
+                         positions_possible=[]
+                         if (abs(pscalaire)>1e-6): #le colisionneur arrive en biais, donc on glisse sur le bord
+                             positions_possible.append((self.x+tx*pscalaire,self.y+ty*pscalaire))
+                         else: #le colisionneur arrive en face (2 côtes possible G/D)
+                             facteur_vitesse_evitement=0.5 # limiter la vitesse de l'unité pour un glissement moins brusque
+                             evitement_cote=self.cote
+                             positions_possible.append((self.x+tx*pas_a_parcourir*facteur_vitesse_evitement*evitement_cote,self.y+ty*pas_a_parcourir*facteur_vitesse_evitement*evitement_cote))
+                             positions_possible.append((self.x-tx*pas_a_parcourir*facteur_vitesse_evitement*evitement_cote,self.y-ty*pas_a_parcourir*facteur_vitesse_evitement*evitement_cote))
+                         for frac in (0.75,0.5,0.25,0.1):
+                                 positions_possible.append((self.x+nouveaux*frac,self.y+nouveauy*frac)) #comme les autres unités sont en mouvement certaines collisions peuvent être temporaires , donc on réduit ça vitesse
+                         for cx,cy in positions_possible:
+                            if not self.verifier_limites_OK(cx,cy,carte):
+                                     cx, cy = self.appliquer_hors_limite(cx, cy, carte)
+                            if self.test_collision(cx,cy,autres_entites) is None:
+                                self.x=cx
+                                self.y=cy
+                                return 0
+                         self.compteur_blocage=self.compteur_blocage+1
+                         if self.compteur_blocage>100:
+                          partie="entite_systeme"
+                          erreur="erreur de collision aucun espace disponible"
+                          niveau=3
+                          raport_erreur(partie,erreur,niveau)
+                          self.compteur_blocage=0
+                          return "error"
+                         return "error"
     def attaquer(self,cible:Entite):
      if cible.vivant and self.vivant:    
              if self.attack_type=="melee":
