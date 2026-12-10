@@ -1,11 +1,11 @@
-from prog import Prog
+from carrhes import Carrhae
+from IA.crassus import Crassus
+from IA.surena import Surena
 
-# Init du programme
 def main() -> None:
-    prog = Prog()
-    prog.init_prog()
-    prog.run()
-    prog.quit_prog()
+    resultat = Carrhae(roman_ai=Crassus, parthian_ai=Surena, headless=False)
+    print("Vainqueur :", resultat["vainqueur"], "après", resultat["duree"], "s")
+
 
 if __name__ == '__main__':
     main()

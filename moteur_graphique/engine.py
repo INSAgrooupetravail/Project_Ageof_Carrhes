@@ -10,6 +10,10 @@ from moteur_graphique.camera import Camera
 from moteur_graphique.window import Window
 from moteur_graphique.math_help import list_sprite_reorganisation, get_iso_direction
 
+TAILLE_MINIMAP: int = 220
+COULEURS_EQUIPES: dict[str, tuple[int, int, int]] = {"rouge": (220, 40, 40), "bleue": (40, 90, 230)}
+COULEUR_SHIELD_WALL: tuple[int, int, int] = (0, 230, 255)
+
 class Engine:
     def __init__(self, w: int, h: int, name: str) -> None:
         self.width: int = w
@@ -19,6 +23,8 @@ class Engine:
         self._window: Window = Window(self.width, self.height, self.name)
         self._texture_manager: TextureManager = TextureManager()
         self._camera = Camera()
+
+        self.afficher_minimap: bool = True
 
     def get_camera(self) -> Camera:
         return self._camera
@@ -56,9 +62,19 @@ class Engine:
             pygame.draw.polygon(self._window.get_screen(), (0, 0, 0), points, width=1)
 
     # Dessine le sol
+        # Dessine le sol, seulement les tuiles visibles a l'ecran
     def draw_floor(self, size: int) -> None:
-        for i in range(-size, size, 1):
-            for j in range(-size, size, 1):
+        sizew: float = self._camera.get_base_size() * self._camera.get_zoom_value()
+        sizeh: float = sizew / 2
+        xs: list[float] = []
+        ys: list[float] = []
+        for sx, sy in ((0, 0), (self.width, 0), (0, self.height), (self.width, self.height)):
+            a: float = (sx - self.width / 2 + self._camera.cam_x) / sizew    # vaut x - y
+            b: float = (sy - self.height / 2 + self._camera.cam_y) / sizeh   # vaut x + y
+            xs.append((a + b) / 2)
+            ys.append((b - a) / 2)
+        for i in range(max(-size, int(min(xs)) - 2), min(size, int(max(xs)) + 2)):
+            for j in range(max(-size, int(min(ys)) - 2), min(size, int(max(ys)) + 2)):
                 self.draw_tile("GROUND_TEXTURE", (i, j), True)
 
     # Affiche un sprite
@@ -147,18 +163,107 @@ class Engine:
         rayon_y: int = rayon_x // 2
 
         rect_englobant: pygame.Rect = pygame.Rect(center[0] - rayon_x, center[1] - rayon_y, rayon_x * 2, rayon_y * 2)
-        pygame.draw.ellipse(self._window.get_screen(), (255, 0, 0), rect_englobant, width=1)
+                # Couleur de l'equipe, ou cyan (trait plus epais) si le legionnaire a le shield wall
+        en_shield_wall: bool = entity.type == "legionnaire" and entity.armor_pierce > 6
+        couleur: tuple[int, int, int] = COULEUR_SHIELD_WALL if en_shield_wall else COULEURS_EQUIPES.get(entity.equipe, (255, 0, 0))
+        pygame.draw.ellipse(self._window.get_screen(), couleur, rect_englobant, width=2 if en_shield_wall else 1)
+
+    # Barre de vie au-dessus des unites blessees
+    def draw_health_bar(self, entity: Entite) -> None:
+        if entity.pv >= entity.pv_max:
+            return
+        zoom: float = self._camera.get_zoom_value()
+        center: tuple[int, int] = self._camera.get_screen_position((self.width, self.height), (entity.x, entity.y))
+        largeur: int = max(8, int(entity.hitbox * 120 * zoom))
+        haut: int = center[1] - int((40 + entity.hitbox * 60) * zoom)
+        gauche: int = center[0] - largeur // 2
+        ratio: float = max(0.0, entity.pv / entity.pv_max)
+        ecran: pygame.Surface = self._window.get_screen()
+        pygame.draw.rect(ecran, (90, 0, 0), pygame.Rect(gauche, haut, largeur, 4))
+        pygame.draw.rect(ecran, (0, 210, 0), pygame.Rect(gauche, haut, int(largeur * ratio), 4))
+
+    # Projectiles visibles : fleches, volees du chateau, boulets des trebuchets
+    def draw_projectiles(self, liste_units: list[Entite]) -> None:
+        ecran: pygame.Surface = self._window.get_screen()
+        zoom: float = self._camera.get_zoom_value()
+        for unite in liste_units:
+            cible = unite.cible_en_cours
+            if cible is None or unite.cooldown_animation <= 0 or unite.attack_type != "pierce":
+                continue
+            # Le projectile part au debut de l'animation et touche a la fin
+            progression: float = 1.0 - unite.cooldown_animation / unite.vitesse_animation
+            x: float = unite.x + (cible.x - unite.x) * progression
+            y: float = unite.y + (cible.y - unite.y) * progression
+            px, py = self._camera.get_screen_position((self.width, self.height), (x, y))
+            hauteur: int = int(math.sin(progression * math.pi) * 40 * zoom)   # trajectoire en cloche
+            if unite.type == "trebuchet":
+                pygame.draw.circle(ecran, (40, 40, 40), (px, py - hauteur), max(3, int(6 * zoom)))
+            else:
+                pygame.draw.circle(ecran, (250, 230, 120), (px, py - hauteur), max(2, int(3 * zoom)))
+
+    # ------------------------------------------------------------------ minimap
+    def _minimap_centre(self) -> tuple[float, float, float]:
+        k: float = TAILLE_MINIMAP / 240                      # 240 = largeur de la carte (x - y va de -120 a 120)
+        cx: float = self.width - TAILLE_MINIMAP / 2 - 10
+        cy: float = self.height - TAILLE_MINIMAP / 4 - 10
+        return cx, cy, k
+
+    def _vers_minimap(self, x: float, y: float) -> tuple[int, int]:
+        cx, cy, k = self._minimap_centre()
+        return int(cx + (x - y) * k), int(cy + (x + y) * k / 2)
+
+    def draw_minimap(self, liste_units: list[Entite]) -> None:
+        if not self.afficher_minimap:
+            return
+        ecran: pygame.Surface = self._window.get_screen()
+        losange = [self._vers_minimap(x, y) for x, y in ((-60, -60), (60, -60), (60, 60), (-60, 60))]
+        pygame.draw.polygon(ecran, (60, 90, 40), losange)
+        pygame.draw.polygon(ecran, (230, 230, 230), losange, width=1)
+        for unite in liste_units:
+            couleur = (250, 250, 250) if unite.type == "chateau" else COULEURS_EQUIPES.get(unite.equipe, (255, 255, 255))
+            rayon: int = 4 if unite.type in ("chateau", "trebuchet") else 1
+            pygame.draw.circle(ecran, couleur, self._vers_minimap(unite.x, unite.y), rayon)
+        # Rectangle de la zone visible a l'ecran
+        _, _, k = self._minimap_centre()
+        sizew: float = self._camera.get_base_size() * self._camera.get_zoom_value()
+        a: float = self._camera.cam_x / sizew                  # x - y au centre de l'ecran
+        b: float = self._camera.cam_y / (sizew / 2)            # x + y au centre de l'ecran
+        cx, cy = self._vers_minimap((a + b) / 2, (b - a) / 2)
+        largeur: int = int(self.width / sizew * k)
+        hauteur: int = int(self.height / (sizew / 2) * k / 2)
+        pygame.draw.rect(ecran, (255, 255, 0), pygame.Rect(cx - largeur // 2, cy - hauteur // 2, largeur, hauteur), width=1)
+
+    # Clic sur la minimap : centre la camera sur ce point. Renvoie True si le clic etait dessus.
+    def clic_minimap(self, position: tuple[int, int]) -> bool:
+        if not self.afficher_minimap:
+            return False
+        cx, cy, k = self._minimap_centre()
+        a: float = (position[0] - cx) / k                      # x - y
+        b: float = (position[1] - cy) / (k / 2)                # x + y
+        x, y = (a + b) / 2, (b - a) / 2
+        if abs(x) > 60 or abs(y) > 60:
+            return False
+        sizew: float = self._camera.get_base_size() * self._camera.get_zoom_value()
+        self._camera.cam_x = int((x - y) * sizew)
+        self._camera.cam_y = int((x + y) * sizew / 2)
+        return True
 
     # Rendu de la fenetre
     def render(self, liste_units: list[Entite]) -> None:
         self._window.get_screen().fill((0, 0, 0))
 
-        self.draw_floor(20)
-
-        self.render_all_sprites(liste_units)
+        self.draw_floor(60)
 
         for unite in liste_units:
             self.draw_entity_hitbox(unite)
 
+        self.render_all_sprites(liste_units)
+
+        for unite in liste_units:
+            self.draw_health_bar(unite)
+
+        self.draw_projectiles(liste_units)
+        self.draw_minimap(liste_units)
+        
     def quit(self) -> None:
         self._window.quit()

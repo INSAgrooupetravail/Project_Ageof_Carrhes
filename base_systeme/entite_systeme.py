@@ -137,39 +137,39 @@ class Unite(Entite):
                 self.direction_y=0
     def avancer(self,temps:float,autres_entites:list,carte:map):
         if self.vivant and self.vitesse>0 and self.cooldown_animation==0:
-            distance=math.hypot(self.destx-self.x,self.desty-self.y)                  
-            if distance>=0.05:
+            distance=math.hypot(self.destx-self.x,self.desty-self.y)
+            if distance>=0.001:
                 pas_a_parcourir=min(distance,self.vitesse*temps)
                 intermedx=(self.destx-self.x)
                 intermedy=(self.desty-self.y)
                 nouveaux=(intermedx/distance*pas_a_parcourir)
                 nouveauy=(intermedy/distance*pas_a_parcourir)
-                futurx=self.x+nouveaux #après un temps delta que j'ai appellé nouveaux
-                futury=self.y+nouveauy
-                self.mise_a_jour_orientation(intermedx,intermedy)   
-                for autre_Entite in autres_entites:
-                    if autre_Entite is self or not autre_Entite.vivant:
-                        continue
-                    dx=futurx-autre_Entite.x
-                    dy=futury-autre_Entite.y
-                    distance_future=math.hypot(dx,dy)
-                    rayon_min=self.hitbox+autre_Entite.hitbox
-                    if distance_future<rayon_min:
-                        if (distance_future!=0):                                          #test de collision puisque les Unites ne peuvent pas se chevaucher
-                         bugchevauche=rayon_min-distance_future
-                         facteur=0.5 if self.gen_type=="Unites"else 1.0
-                         futurx=futurx+(dx/distance_future)*bugchevauche*facteur
-                         futury=futury+(dy/distance_future)*bugchevauche*facteur
-                        else:
-                            partie="entite_systeme"
-                            erreur="erreur pendant la génération deux unités("+str(autre_Entite.id)+" : "+str(autre_Entite.type)+") et ("+str(self.id)+" : "+str(self.type)+")"
-                            niveau=1
-                            raport_erreur(partie,erreur,niveau)
-                if not (self.verifier_limites_OK(futurx,futury,carte)):
-                 futurx,futury=self.appliquer_hors_limite(futurx,futury,carte)                               #glissement comme ça plus de blocage à gérer pour la suite (ne règle pas un problème de spawn renvoie une erreur si le spawn est incorrect)
-                self.x=futurx
-                self.y=futury
+                self.mise_a_jour_orientation(intermedx,intermedy)
+                # On essaie le pas entier, puis des pas de plus en plus petits :
+                # une unité ne peut jamais entrer dans une autre (sujet §72.1).
+                for fraction in (1.0, 0.75, 0.5, 0.3, 0.15, 0.05):
+                    futurx=self.x+nouveaux*fraction
+                    futury=self.y+nouveauy*fraction
+                    if not (self.verifier_limites_OK(futurx,futury,carte)):
+                        futurx,futury=self.appliquer_hors_limite(futurx,futury,carte)
+                    if self.position_libre(futurx,futury,autres_entites):
+                        self.x=futurx
+                        self.y=futury
+                        break
         return 0
+    def position_libre(self,x:float,y:float,autres_entites:list):
+        """Vrai si l'unité peut se trouver en (x, y) sans entrer dans une autre entité vivante."""
+        for autre_Entite in autres_entites:
+            if autre_Entite is self or not autre_Entite.vivant:
+                continue
+            rayon_min=self.hitbox+autre_Entite.hitbox
+            if abs(x-autre_Entite.x)>=rayon_min or abs(y-autre_Entite.y)>=rayon_min:
+                continue                                  # trop loin : inutile de calculer
+            distance_future=math.hypot(x-autre_Entite.x,y-autre_Entite.y)
+            distance_actuelle=math.hypot(self.x-autre_Entite.x,self.y-autre_Entite.y)
+            if distance_future<rayon_min and distance_future<distance_actuelle:
+                return False                              # on rentrerait (davantage) dans l'autre
+        return True
     def attaquer(self,cible:Entite):
      if cible.vivant and self.vivant:    
              if self.attack_type=="melee":

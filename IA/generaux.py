@@ -154,7 +154,7 @@ class GeneralTactique(General):
         ordres = []
         for groupe in self.groupes:
 
-            ordres_formation = groupe.mettre_a_jour(self._dt, vue.entites) or []
+            ordres_formation = groupe.mettre_a_jour(self._dt) or []
             ordres_combat = self.ordres_combat(groupe, vue.ennemis)
             au_combat = {ordre[1] for ordre in ordres_combat}
             ordres += [o for o in ordres_formation if o[1] not in au_combat] + ordres_combat
@@ -179,6 +179,23 @@ class GeneralTactique(General):
         groupe.posture, groupe.laisse, groupe.cible, groupe.rayon_fuite = posture, 1.5, None, 2.5
         self.groupes.append(groupe)
         return groupe
+
+    def scinder_groupe(self, groupe, nom: str, nombre: int = None):
+        """Coupe un groupe en deux ; le nouveau groupe hérite du rôle et de la posture."""
+        nouveau = groupe.scinder(nombre)
+        if nouveau is None:
+            return None
+        nouveau.nom, nouveau.intention, nouveau.role = nom, "", groupe.role
+        nouveau.posture, nouveau.laisse = groupe.posture, groupe.laisse
+        nouveau.cible, nouveau.rayon_fuite = groupe.cible, groupe.rayon_fuite
+        self.groupes.append(nouveau)
+        return nouveau
+
+    def fusionner_groupes(self, groupe, autre) -> None:
+        """Rassemble deux groupes en un seul ; l'autre disparaît de la liste."""
+        groupe.fusionner(autre)
+        if autre in self.groupes:
+            self.groupes.remove(autre)
 
     def diriger(self, groupe, x: float, y: float, face: float = None) -> None:
         if perception.distance((x, y), (groupe.ancre_x, groupe.ancre_y)) < 0.15:

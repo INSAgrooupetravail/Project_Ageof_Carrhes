@@ -25,11 +25,19 @@ class Camera:
 
     def zoom(self) -> None:
         if (self.zoom_level + 1) < len(self.zoom_possibilite):
-            self.zoom_level += 1
+            self._changer_zoom(self.zoom_level + 1)
 
     def unzoom(self) -> None:
         if (self.zoom_level - 1) >= 0:
-            self.zoom_level -= 1
+            self._changer_zoom(self.zoom_level - 1)
+
+    # Garde le meme point au centre de l'ecran quand on zoome
+    def _changer_zoom(self, niveau: int) -> None:
+        ancien: float = self.get_zoom_value()
+        self.zoom_level = niveau
+        rapport: float = self.get_zoom_value() / ancien
+        self.cam_x = int(self.cam_x * rapport)
+        self.cam_y = int(self.cam_y * rapport)
 
     def get_zoom(self) -> str:
         return self.zoom_possibilite[self.zoom_level]
