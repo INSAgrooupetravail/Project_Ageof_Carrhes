@@ -26,7 +26,7 @@ class Enregistrer_Log:
         else:
             print("pas de pb") #on écrira pas les succès intermediaires pas besoin
     def mise_a_jour_affichage_liste(self,time,equipe:str,id:str,decision:str):
-        if len(self.list_afficher)>10:
+        if len(self.list_afficher)>=10:
             self.list_afficher.pop(0)
             self.list_afficher.append([str(time),equipe,id,decision])
         else:
