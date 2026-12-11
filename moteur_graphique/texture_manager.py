@@ -32,14 +32,21 @@ class TextureManager:
             f for f in folder.glob("*.png")
         ])
 
-        center: tuple[int, int] = (int(name[1]), int(name[2]))
+        folder_center: tuple[int, int] = (int(name[1]), int(name[2]))
         self.animations[name[0]] = Animation(name[0])
 
         for png_file in png_files:
             surface: pygame.Surface = pygame.image.load(str(png_file)).convert_alpha()
             surface.set_colorkey((255, 0, 255))
 
-            frame_texture: Texture = Texture(str(png_file), surface, center)
+            # Si le fichier PNG a son propre __x_y, on l'utilise, sinon on prend celui du dossier
+            file_parts: list[str] = self.parse_texture_name(png_file.stem)
+            if (file_parts[1], file_parts[2]) != ("0", "0"):
+                frame_center = (int(file_parts[1]), int(file_parts[2]))
+            else:
+                frame_center = folder_center
+
+            frame_texture: Texture = Texture(str(png_file), surface, frame_center)
             self.animations[name[0]].add_frame(frame_texture)
 
     def load_all_assets(self, root_folder: str) -> None:

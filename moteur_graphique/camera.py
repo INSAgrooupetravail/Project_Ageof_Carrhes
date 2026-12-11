@@ -18,6 +18,19 @@ class Camera:
 
         return (screen_x, screen_y)
 
+    # Converti une position a l'ecran en position dans le jeu
+    def screen_to_game(self, screen_co: tuple[int, int], screen_pos: tuple[int, int]) -> tuple[float, float]:
+        sizew: int = int(self.base_size * self.get_zoom_value())
+        sizeh: int = int((self.base_size / 2) * self.get_zoom_value())
+
+        dx: float = (screen_pos[0] + self.cam_x - (screen_co[0] / 2)) / sizew
+        dy: float = (screen_pos[1] + self.cam_y - (screen_co[1] / 2)) / sizeh
+
+        game_x: float = (dx + dy) / 2.0
+        game_y: float = (dy - dx) / 2.0
+
+        return (game_x, game_y)
+
     def move_x(self, x: int) -> None:
         self.cam_x += x
     def move_y(self, y: int) -> None:
