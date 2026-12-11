@@ -2,10 +2,11 @@
 moteur du jeu"""
 
 ''' --- A la cadence de la clock --- :
-* Demander aux généraux de produire des ordres (appel à des fonctions de la classe IA ???)
+* Demander aux généraux de produire des ordres (appel à des fonctions de la classe IA)
 
 * Récupérer les ordres des généraux IA
-    liste de tuples : (id, nouvelle_position) ??? (avec nouvelle_position=(x, y) )
+    liste de tuples retournée par l'appel a la fonction decider de la classe IA: 
+    liste de : (id, nouvelle_position) ??? (avec nouvelle_position=(x, y) )
 
 * Appliquer les ordres
     Mise à jour de liste_units en utilisant les fonctions de la classe unité.
@@ -38,10 +39,14 @@ class Simulation:
         self.liste_units = []       # Liste qui contient les informations de manipulation de toutes les unités sur le terrain
         self.nb_iteration = 0       # Nombre de tours de la boucle principale depuis le début de la partie
         self.vainqueur = None
+        self.crasius = Braindead()  # A terme crasius doit être de classe Crasius pas Braindead
+        self.surena = Braindead()   # A terme surena doit être de classe Surena pas Braindead
+
 
 
     def is_game_over_set_winner(self, units:list):
         # Condition : 3 trébuchets détruits ou chateau detruit
+        # A IMPLEMENTER : S'il s'est passé plus de trois tours sans decision de la part des IA : match nul
         # cette fonction est appelée à chaque tour de boucle_simulation
 
         # Si l'attribut vainqueur est déjà set alors la partie est censée être terminée, on a déja un vainqueur
@@ -57,17 +62,26 @@ class Simulation:
                 self.vainqueur = "bleue"
                 return True
 
-
-            self.vainqueur = "bleue"
-            return True
-
         return False
+
+
+    def déplacer_unité(self, id, new_x, new_y):
+        # est-ce qu'il vaut mieux passer par id ou autre chose ? voir selon IA
+        # chercher l'unité
+        for u in self.liste_units:
+            if u.id == id :
+                if u.vivant :
+                    u.x = new_x
+                    u.y = new_y
+                    return;
+            # Cas echec l'id cherché n'est pas présent dans la liste : abandonner l'ordre
 
 
     def boucle_simulation(self):
         '''
         Boucle de simulation. A appeler a chaque tick de clock dans prog.py
-        Retourne le nom (string) de l'équipe vainqueure
+        Retourne le nom (string : "bleue" ou "rouge") de l'équipe vainqueure
+        ou None tant qu'aucun vainqueur n'est désigné.
         '''
 
         # Vérifions si dans l'état actuel (mis en place par l'init ou tour précédent)
@@ -83,4 +97,19 @@ class Simulation:
         self.nb_iteration += 1
 
         # Demander aux IA de produire des ordres pour ce tour :
-        #
+        ordres_c = []
+        ordres_c = self.crasius.decider(self.liste_units)
+
+        ordres_s = []
+        ordres_s = self.surena.decider(self.liste_units)
+
+        # surena.decider(liste_units)
+
+        # Appliquer les ordres :
+        # A chaque fois que l'on applique des ordres ils faut les retirer des listes d'ordres
+        # pour ne pas les executer deux fois.
+
+
+
+        return self.vainqueur   # Doit logiquement être équivalent à "return None" si on
+                                # arrive ici. Mais dans le doute autant return comme ça.
