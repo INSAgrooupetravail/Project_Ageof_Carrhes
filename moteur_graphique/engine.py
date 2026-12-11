@@ -31,7 +31,7 @@ class Engine:
 
     # Charge toutes les textures
     def load_texture(self) -> None:
-        path: str = "Texture/"
+        path: str = "moteur_graphique/Texture/"
         self._texture_manager.load_all_assets(path)
 
     # Est ce que un objet e rendre est visible a l'ecran
