@@ -80,7 +80,7 @@ class Simulation:
 
     def deplacer_unite(self, id, new_x, new_y):
         # modifie les doordonnées d'une unité dans la liste_units
-        u = self.chercher_unite(id)
+        u = self.chercher_unite( id )
         if u is not None:
             if u.vivant :
                 u.x = new_x
