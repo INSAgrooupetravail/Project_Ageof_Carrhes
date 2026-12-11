@@ -1,3 +1,4 @@
+import importlib
 import math
 
 from base_systeme import donnees_entites as _donnees
@@ -19,12 +20,26 @@ DEPLOYE = "immobile"
 REPLIE = "en-mouvement"
 
 
+def module_formation():
+    try:
+        return importlib.import_module("formation.formation")
+    except ModuleNotFoundError as erreur:
+        if erreur.name != "formation.formation":
+            raise
+        return importlib.import_module("formation.formationq")
+
+
+def normaliser(ordres) -> list:
+    return [(ordre[0].lower(),) + tuple(ordre[1:]) for ordre in ordres or []]
+
+
 class General:
     nom = "General"
 
-    def __init__(self, equipe: str = None):
+    def __init__(self, equipe: str = None, logger=None):
         self.equipe = equipe
         self.journal = []
+        self.logger = logger
 
 
     def mes_unites(self, entites: list) -> list:
@@ -37,10 +52,19 @@ class General:
         return min(autres, key=unite.distance_avec, default=None)
 
 
-    def noter(self, temps: float, decision: str, raison: str) -> None:
+    def noter(self, temps: float, decision: str, raison: str, cible: str = "-") -> None:
         if self.journal and self.journal[-1][2:] == (decision, raison):
             return
-        self.journal.append((temps, self.nom, decision, raison))
+        self.consigner(temps, cible, decision, raison)
+
+    def consigner(self, temps: float, cible: str, decision: str, raison: str) -> None:
+        texte = decision if cible == "-" else f"{cible} : {decision}"
+        self.journal.append((temps, self.nom, texte, raison))
+        if self.logger is not None:
+            self.logger.enregistrer(self.horodatage(temps), self.nom, self.equipe, cible, decision, raison)
+
+    def horodatage(self, temps: float) -> str:
+        return f"{int(temps) // 60}:{int(temps) % 60:02d}"
 
     def lignes_journal(self) -> list:
         return [f"[t={t:7.1f}s] {nom}({self.equipe}): {d} | pourquoi: {r}"
@@ -123,8 +147,8 @@ class Vue:
 class GeneralTactique(General):
     periode_reflexion = 0.25
 
-    def __init__(self, equipe: str = None, carte=None):
-        super().__init__(equipe)
+    def __init__(self, equipe: str = None, carte=None, logger=None):
+        super().__init__(equipe, logger)
         if carte is None:
             from base_systeme.map_systeme import map as Carte
             carte = Carte()
@@ -154,7 +178,7 @@ class GeneralTactique(General):
         ordres = []
         for groupe in self.groupes:
 
-            ordres_formation = groupe.mettre_a_jour(self._dt, vue.entites) or []
+            ordres_formation = normaliser(groupe.mettre_a_jour(self._dt))
             ordres_combat = self.ordres_combat(groupe, vue.ennemis)
             au_combat = {ordre[1] for ordre in ordres_combat}
             ordres += [o for o in ordres_formation if o[1] not in au_combat] + ordres_combat
@@ -173,7 +197,7 @@ class GeneralTactique(General):
 
     def nouveau_groupe(self, nom: str, unites: list, forme: str, espacement: float,
                        orientation: float = 0.0, role: str = "", posture: str = "tenir"):
-        from formation.formation import Formation
+        Formation = module_formation().Formation
         groupe = Formation(unites, forme, espacement, orientation=orientation)
         groupe.nom, groupe.intention, groupe.role = nom, "", role
         groupe.posture, groupe.laisse, groupe.cible, groupe.rayon_fuite = posture, 1.5, None, 2.5
@@ -181,6 +205,7 @@ class GeneralTactique(General):
         return groupe
 
     def diriger(self, groupe, x: float, y: float, face: float = None) -> None:
+        x, y = self.borner(x, y)
         if perception.distance((x, y), (groupe.ancre_x, groupe.ancre_y)) < 0.15:
             groupe.arreter()
         else:
@@ -192,7 +217,7 @@ class GeneralTactique(General):
 
     def encercler(self, groupe, x: float, y: float, rayon: float) -> None:
         n = max(self.effectif(groupe), 1)
-        espacement = 2 * rayon * math.sin(math.pi / n) if n > 2 else rayon
+        espacement = 2 * rayon * math.sin(math.pi / n) if n >= 2 else rayon
         espacement = max(espacement, 0.55)
         if groupe.forme != "cercle" or abs(espacement - groupe.espacement) > 0.05:
             groupe.changer_forme("cercle", espacement)
@@ -204,7 +229,10 @@ class GeneralTactique(General):
     def ordonner(self, temps: float, groupe, intention: str, raison: str) -> None:
         if groupe.intention != intention:
             groupe.intention = intention
-            self.journal.append((temps, self.nom, f"{groupe.nom} : {intention}", raison))
+            self.consigner(temps, groupe.nom, intention, raison)
+
+    def borner(self, x: float, y: float, hitbox: float = 0.5):
+        return self.carte.anti_hors_limite(x, y, hitbox)
 
     def decouper(self, unites: list, n_groupes: int, axe: float) -> list:
         n_groupes = max(1, min(n_groupes, len(unites)))
@@ -274,7 +302,8 @@ class GeneralTactique(General):
                 fy += dy * poids
         if danger:
             n = math.hypot(fx, fy) or 1.0
-            return (DEPLACER, u.id, u.x + fx / n * 3.0, u.y + fy / n * 3.0)
+            x, y = self.borner(u.x + fx / n * 3.0, u.y + fy / n * 3.0)
+            return (DEPLACER, u.id, x, y)
         cibles = [e for e in ennemis if a_portee(u, e)]
         if not cibles:
             return None

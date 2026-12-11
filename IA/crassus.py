@@ -2,7 +2,7 @@ import math
 
 from IA import perception as P
 from IA.generaux import (GeneralTactique, Vue, ROMAINS, ATTAQUER, ARRETER, CHANGER_MODE,
-                         DEPLOYE, REPLIE, a_portee)
+                         DEPLOYE, REPLIE, a_portee, module_formation, normaliser)
 
 POSTE, ECRAN, CHASSE = "poste", "écran", "chasse"
 CHIFFRES = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
@@ -17,8 +17,8 @@ class Crassus(GeneralTactique):
 
     def __init__(self, equipe: str = ROMAINS, agressivite: float = 50, prudence: float = 50,
                  taille_cohorte: int = 11, part_garde: float = 0.25,
-                 duree_min_posture: float = 3.0):
-        super().__init__(equipe)
+                 duree_min_posture: float = 3.0, carte=None, logger=None):
+        super().__init__(equipe, carte, logger)
         self.agressivite = agressivite
         self.prudence = prudence
         self.taille_cohorte = taille_cohorte
@@ -43,8 +43,8 @@ class Crassus(GeneralTactique):
 
 
     def organiser(self, vue: Vue, temps: float) -> None:
-        from formation.formation import ESPACEMENT_SERRE
-        self.esp_serre, self.esp_ouvert = ESPACEMENT_SERRE, ESPACEMENT_OUVERT
+        self.esp_serre = module_formation().ESPACEMENT_SERRE
+        self.esp_ouvert = ESPACEMENT_OUVERT
         legionnaires = [u for u in vue.legionnaires if u.equipe == self.equipe]
         trebuchets = [u for u in vue.trebuchets if u.equipe == self.equipe]
         chateau = vue.chateau
@@ -57,7 +57,7 @@ class Crassus(GeneralTactique):
         if trebuchets and chateau:
             portee = min(u.portee for u in trebuchets)
             distance_tir = max(portee - 1.5, min(portee - 0.3, chateau.portee + 2.0))
-            self.point_tir = P.vers(cible, centre, distance_tir)
+            self.point_tir = self.borner(*P.vers(cible, centre, distance_tir))
             n = len(trebuchets)
             self._rayon_amas = 0.0 if n == 1 else ESPACEMENT_CONVOI / (2 * math.sin(math.pi / n))
             self.convoi = self.nouveau_groupe("Convoi", trebuchets, "cercle", ESPACEMENT_CONVOI, axe,
@@ -92,7 +92,7 @@ class Crassus(GeneralTactique):
         self.cohortes = [c for c in self.cohortes if self.effectif(c) > 0]
         trebuchets = [u for u in vue.trebuchets if u.equipe == self.equipe]
         miens = [u for u in vue.legionnaires if u.equipe == self.equipe]
-        if self.convoi is not None and self.effectif(self.convoi) > 0:
+        if self.convoi is not None and self.effectif(self.convoi) > 0 and self.point_tir is not None:
             self.diriger(self.convoi, self.point_tir[0], self.point_tir[1])
             siege = (self.convoi.ancre_x, self.convoi.ancre_y)
         else:
@@ -188,14 +188,14 @@ class Crassus(GeneralTactique):
             c = P.centre(groupe)
             d = P.distance(c, siege)
             if d <= self.rayon_ecran:
-                delai = max(0.0, d - self._rayon_garde) / groupe[0].vitesse + 5.0
+                delai = max(0.0, d - self._rayon_garde) / max(0.1, groupe[0].vitesse) + 5.0
                 menaces.append([delai, ECRAN, c, len(groupe), 1])
         for groupe in P.amas(archers, 3.5):
             c = P.centre(groupe)
             portee = groupe[0].portee
             d_treb = min((u.distance_avec(t) for u in groupe for t in trebuchets),
                          default=math.inf)
-            delai = max(0.0, d_treb - portee) / groupe[0].vitesse
+            delai = max(0.0, d_treb - portee) / max(0.1, groupe[0].vitesse)
             if delai <= self.anticipation:
                 menaces.append([delai, CHASSE, c, len(groupe), math.ceil(len(groupe) / self.archers_par_cohorte)])
         menaces.sort(key=lambda m: m[0])
@@ -243,13 +243,13 @@ class Crassus(GeneralTactique):
         cohorte.depuis_posture = temps
         if ouvrir:
             cohorte.changer_forme(cohorte.forme, self.esp_ouvert)
-            self.journal.append((temps, self.nom, f"{cohorte.nom} : ouvre les rangs",
-                                 f"cataphractaires à {d:.0f} tuiles : on limite le piétinement "
-                                 f"et on élargit le barrage"))
+            self.consigner(temps, cohorte.nom, "ouvre les rangs",
+                           f"cataphractaires à {d:.0f} tuiles : on limite le piétinement "
+                           f"et on élargit le barrage")
         else:
             cohorte.changer_forme(cohorte.forme, self.esp_serre)
-            self.journal.append((temps, self.nom, f"{cohorte.nom} : serre les rangs (Shield Wall)",
-                                 "plus de cataphractaires à proximité : on se protège des flèches"))
+            self.consigner(temps, cohorte.nom, "serre les rangs (Shield Wall)",
+                           "plus de cataphractaires à proximité : on se protège des flèches")
 
     def _hors_portee_chateau(self, point, chateau):
         if chateau is None:
@@ -268,10 +268,10 @@ class Crassus(GeneralTactique):
             dans_convoi = self.convoi is not None and treb in self.convoi.unites
             if (dans_convoi and treb.mode == REPLIE and self.bloque_depuis(treb, temps) > 3.0
                     and a_portee(treb, chateau) and treb.distance_avec(chateau) > chateau.portee + 0.5):
-                self.convoi.retirer_unite(treb)
+                ordres += normaliser(self.convoi.retirer_unite(treb))
                 dans_convoi = False
-                self.noter(temps, f"trébuchet {treb.id} se déploie sur place",
-                           "bloqué en chemin, mais le château est déjà à portée")
+                self.noter(temps, "se déploie sur place",
+                           "bloqué en chemin, mais le château est déjà à portée", cible=str(treb.id))
             if treb.mode == DEPLOYE:
                 if a_portee(treb, chateau):
                     ordres.append((ATTAQUER, treb.id, chateau.id))
@@ -280,9 +280,9 @@ class Crassus(GeneralTactique):
         return ordres
 
 
-def crassus_defensif(equipe: str = ROMAINS) -> Crassus:
-    return Crassus(equipe, agressivite=15, prudence=85, part_garde=0.35)
+def crassus_defensif(equipe: str = ROMAINS, carte=None, logger=None) -> Crassus:
+    return Crassus(equipe, agressivite=15, prudence=85, part_garde=0.35, carte=carte, logger=logger)
 
 
-def crassus_agressif(equipe: str = ROMAINS) -> Crassus:
-    return Crassus(equipe, agressivite=90, prudence=30, part_garde=0.2)
+def crassus_agressif(equipe: str = ROMAINS, carte=None, logger=None) -> Crassus:
+    return Crassus(equipe, agressivite=90, prudence=30, part_garde=0.2, carte=carte, logger=logger)
