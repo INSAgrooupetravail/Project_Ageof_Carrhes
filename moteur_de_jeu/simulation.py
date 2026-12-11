@@ -20,9 +20,11 @@ moteur du jeu"""
  --- --- '''
 
 import math
-from Generation_systeme import Generation_systeme
+from moteur_de_jeu.Generation_systeme import Generation_systeme
 from base_systeme.entite_systeme import *
 from IA.generaux import *
+from IA.crassus import *
+from IA.surena import *
 
 #def est_vivant(unite):
 #   return unite.pv > 0
@@ -37,11 +39,12 @@ from IA.generaux import *
 class Simulation:
     def __init__(self):
         self.liste_units = []       # Liste qui contient les informations de manipulation de toutes les unités sur le terrain
-        self.nb_iteration = 0       # Nombre de tours de la boucle principale depuis le début de la partie
+        self.nb_iteration = 0       # Nombre de tours de la boucle principale depuis le début de la
+        self.temps = 0.0            # temps écoulé depuis le début de la partie
         self.vainqueur = None
-        self.crasius = Braindead()  # A terme crasius doit être de classe Crasius pas Braindead
-        self.surena = Braindead()   # A terme surena doit être de classe Surena pas Braindead
-
+        self.gensys = Generation_systeme()  # produire le(s) scénario(s)
+        self.crassus = Crassus()  # General des romains
+        self.surena = Surena()   # General des
 
 
     def is_game_over_set_winner(self, units:list):
@@ -65,45 +68,58 @@ class Simulation:
         return False
 
 
-    def déplacer_unité(self, id, new_x, new_y):
-        # est-ce qu'il vaut mieux passer par id ou autre chose ? voir selon IA
+    def chercher_unite(self, id):
+        # Retourne l'unité qui a l'id voulu
         # chercher l'unité
         for u in self.liste_units:
-            if u.id == id :
-                if u.vivant :
-                    u.x = new_x
-                    u.y = new_y
-                    return;
-            # Cas echec l'id cherché n'est pas présent dans la liste : abandonner l'ordre
+            if u.id == id:
+                return u
+        # Cas echec l'id cherché n'est pas présent dans la liste
+        return None
 
 
-    def boucle_simulation(self):
+    def deplacer_unite(self, id, new_x, new_y):
+        # modifie les doordonnées d'une unité dans la liste_units
+        u = self.chercher_unite(id)
+        if u is not None:
+            if u.vivant :
+                u.x = new_x
+                u.y = new_y
+
+
+
+    def boucle_simulation(self, dt: float):
         '''
         Boucle de simulation. A appeler a chaque tick de clock dans prog.py
         Retourne le nom (string : "bleue" ou "rouge") de l'équipe vainqueure
         ou None tant qu'aucun vainqueur n'est désigné.
         '''
 
-        # Vérifions si dans l'état actuel (mis en place par l'init ou tour précédent)
-        # permet de désigner un vainqueur :
-        if self.is_game_over_set_winner( units = self.liste_units) :
-            return self.vainqueur
-
         # Si le nombre d'itérations est encore 0 alors il faut initialiser la liste d'unités.
         if self.nb_iteration == 0 :
-            Generation_systeme.charger_scenario( liste = self.liste_units )
+            self.gensys.charger_scenario(liste = self.liste_units)
 
+        # Vérifions si dans l'état actuel (mis en place par l'init ou tour précédent)
+        # permet de désigner un vainqueur :
+        if self.is_game_over_set_winner(units=self.liste_units):
+            return self.vainqueur
+
+        # Incrémenter le temps écoulé de dt (temps écoulé depuis dernier appel à cette fonction)
+        self.temps += dt
         # Incrémenter le nombre de tours de boucle depuis le début de la partie.
         self.nb_iteration += 1
 
         # Demander aux IA de produire des ordres pour ce tour :
-        ordres_c = []
-        ordres_c = self.crasius.decider(self.liste_units)
+        '''
+        4 types d'ordres produits sous forme de tuples :
+        - ("deplacer", unite_id, x, y)
+        - ("attaquer", unite_id, cible_id)
+        - ("arreter", unite_id)
+        - ("changer_mode", unite_id)
+        '''
 
-        ordres_s = []
-        ordres_s = self.surena.decider(self.liste_units)
-
-        # surena.decider(liste_units)
+        ordres_c = self.crassus.decider(self.liste_units, self.temps)
+        ordres_s = self.surena.decider(self.liste_units, self.temps)
 
         # Appliquer les ordres :
         # A chaque fois que l'on applique des ordres ils faut les retirer des listes d'ordres

@@ -1,6 +1,6 @@
 from base_systeme.entite_systeme import *
 from IA import *
-from generateur_id import generateur
+from moteur_de_jeu.generateur_id import generateur
 
 # liste_units est une table qui contient des objets de type Unité
 # Déclaration à faire avant de commencer à vouloir générer des troupes !!! :
