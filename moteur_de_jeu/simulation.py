@@ -122,7 +122,7 @@ class Simulation:
                 unit.cible_en_cours = None
 
             elif action == CHANGER_MODE:
-                unit.actualiser_mode()
+                unit.actualiser_mode(self.temps)
 
 
 
