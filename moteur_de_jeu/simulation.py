@@ -105,7 +105,7 @@ class Simulation:
                 continue
 
             action = ordre[0]
-            unit = self.chercher_unite(ordres[1])
+            unit = self.chercher_unite(ordre[1])
             if unit is None:
                 continue
 
