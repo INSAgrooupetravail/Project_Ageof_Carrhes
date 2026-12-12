@@ -5,8 +5,6 @@ moteur du jeu"""
 * Demander aux généraux de produire des ordres (appel à des fonctions de la classe IA)
 
 * Récupérer les ordres des généraux IA
-    liste de tuples retournée par l'appel a la fonction decider de la classe IA: 
-    liste de : (id, nouvelle_position) ??? (avec nouvelle_position=(x, y) )
 
 * Appliquer les ordres
     Mise à jour de liste_units en utilisant les fonctions de la classe unité.
@@ -48,9 +46,11 @@ class Simulation:
 
 
     def is_game_over_set_winner(self, units:list):
-        # Condition : 3 trébuchets détruits ou chateau detruit
+        """ Cette fonction vérifie si une des conditions de victoire est validée.
+        Conditions : 3 trébuchets détruits ou chateau détruit.
+        Cette fonction est appelée à chaque tour de boucle_simulation"""
+
         # A IMPLEMENTER : S'il s'est passé plus de trois tours sans decision de la part des IA : match nul
-        # cette fonction est appelée à chaque tour de boucle_simulation
 
         # Si l'attribut vainqueur est déjà set alors la partie est censée être terminée, on a déja un vainqueur
         if self.vainqueur is not None:
@@ -69,7 +69,7 @@ class Simulation:
 
 
     def chercher_unite(self, id):
-        # Retourne l'unité qui a l'id voulu
+        """ Retourne l'unité qui a l'id voulu """
         # chercher l'unité
         for u in self.liste_units:
             if u.id == id:
@@ -79,12 +79,52 @@ class Simulation:
 
 
     def deplacer_unite(self, id, new_x, new_y):
-        # modifie les doordonnées d'une unité dans la liste_units
+        """ Modifie les coordonnées d'une unité dans la liste_units """
         u = self.chercher_unite( id )
         if u is not None:
             if u.vivant :
                 u.x = new_x
                 u.y = new_y
+
+
+    def appliquer_ordres(self, ordres: list):
+        """ Prend une liste d'ordres sous forme de tuples en paramètre et les applique.
+         Quatre types d'ordres (tuples) :
+         - ("DEPLACER", unite_id, x, y)
+         - ("ATTAQUER", unite_id, cible_id)
+         - ("ARRETER", unite_id)
+         - ("CHANGER_MODE", unite_id) """
+
+        if ordres is None or len(ordres) == 0:
+            return
+
+        # Tant que la liste de tuples (ordre) n'est pas vide on regarde le prochain ordre
+        while ordres != []:
+            ordre = ordres.pop(0)   # pop(0) retire et retourne le premier element de la liste
+            if ordre is None :
+                continue
+
+            action = ordre[0]
+            unit = self.chercher_unite(ordres[1])
+            if unit is None:
+                continue
+
+            if action == DEPLACER:
+                unit.definir_destination(ordre[2], ordre[3])
+
+            elif action == ATTAQUER:
+                cible_id = ordre[3]
+                cible = self.chercher_unite(cible_id)
+                if cible is not None:
+                    unit.cible_en_cours = cible
+
+            elif action == ARRETER:
+                unit.cible_en_cours = None
+
+            elif action == CHANGER_MODE:
+                unit.actualiser_mode()
+
+
 
 
 
@@ -110,20 +150,13 @@ class Simulation:
         self.nb_iteration += 1
 
         # Demander aux IA de produire des ordres pour ce tour :
-        '''
-        4 types d'ordres produits sous forme de tuples :
-        - ("deplacer", unite_id, x, y)
-        - ("attaquer", unite_id, cible_id)
-        - ("arreter", unite_id)
-        - ("changer_mode", unite_id)
-        '''
-
         ordres_c = self.crassus.decider(self.liste_units, self.temps)
         ordres_s = self.surena.decider(self.liste_units, self.temps)
 
         # Appliquer les ordres :
-        # A chaque fois que l'on applique des ordres ils faut les retirer des listes d'ordres
-        # pour ne pas les executer deux fois.
+        self.appliquer_ordres(ordres_c)
+        self.appliquer_ordres(ordres_s)
+
 
 
 
