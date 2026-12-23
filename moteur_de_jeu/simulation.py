@@ -43,6 +43,7 @@ class Simulation:
         self.gensys = Generation_systeme()  # produire le(s) scénario(s)
         self.crassus = Crassus()  # General des romains
         self.surena = Surena()   # General des
+        self.map = map()        # Carte qui représente l'espace de simulation
 
 
     def is_game_over_set_winner(self, units:list):
@@ -111,8 +112,7 @@ class Simulation:
                 continue
 
             if action == DEPLACER:
-                unit.x = ordre[2]
-                unit.y = ordre[3]
+                unit.definir_destination( ordre[2], ordre[3] )
 
             elif action == ATTAQUER:
                 cible_id = ordre[2]
@@ -176,6 +176,10 @@ class Simulation:
         # Appliquer les ordres :
         self.appliquer_ordres(ordres_c)
         self.appliquer_ordres(ordres_s)
+
+        # Effectuer les déplacements sur toutes les unités (mise a jour des positions) :
+        for u in self.liste_units:
+            u.avancer(self.temps, self.liste_units, self.map)
 
 
 
