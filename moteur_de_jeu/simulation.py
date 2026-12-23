@@ -22,6 +22,7 @@ from moteur_de_jeu.Generation_systeme import Generation_systeme
 from IA.generaux import *
 from IA.crassus import *
 from IA.surena import *
+from base_systeme.map_systeme import *
 
 #def est_vivant(unite):
 #   return unite.pv > 0
@@ -179,7 +180,8 @@ class Simulation:
 
         # Effectuer les déplacements sur toutes les unités (mise a jour des positions) :
         for u in self.liste_units:
-            u.avancer(self.temps, self.liste_units, self.map)
+            if u.type != "chateau":
+                u.avancer(self.temps, self.liste_units, self.map)
 
 
 
